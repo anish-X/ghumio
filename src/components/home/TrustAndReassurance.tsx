@@ -58,6 +58,16 @@ export const TrustAndReassurance: React.FC = () => {
 
         {/* Partner with Us Callout Banner */}
         <div className="mt-12 rounded-3xl bg-brand-navy p-8 sm:p-12 text-white relative overflow-hidden shadow-card">
+          <img
+            src="/assets/Banner.png"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/85 to-brand-navy/60"
+          />
           <div className="max-w-2xl relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-brand-yellow mb-4 border border-white/15">
               <Building2 className="w-3.5 h-3.5" />

@@ -69,7 +69,21 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({ onSearch }) => {
 
   return (
     <div className="relative pt-8 pb-16 lg:pt-14 lg:pb-22 overflow-hidden bg-surface-warm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <img
+        src="/assets/Banner.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-surface-warm/95 via-surface-warm/85 to-surface-warm/50 pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface-warm to-transparent pointer-events-none"
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Hero Header */}
         <div className="max-w-3xl mb-8 sm:mb-10 text-left">

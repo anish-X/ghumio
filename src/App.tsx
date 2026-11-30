@@ -112,13 +112,13 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleProceedBusCheckout = (bus: BusItem, selectedSeatNumbers: string[], totalFare: number) => {
+  const handleProceedBusCheckout = (bus: BusItem, selectedSeatNumbers: string[], totalFare: number, date: string) => {
     setCheckoutData({
       itemType: 'bus',
       itemData: bus,
-      prefillData: { seats: selectedSeatNumbers, totalFare },
+      prefillData: { seats: selectedSeatNumbers, totalFare, date },
     });
-    setCurrentView({ type: 'checkout', itemType: 'bus', itemId: bus.id, prefillData: { seats: selectedSeatNumbers, totalFare } });
+    setCurrentView({ type: 'checkout', itemType: 'bus', itemId: bus.id, prefillData: { seats: selectedSeatNumbers, totalFare, date } });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

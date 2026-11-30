@@ -127,7 +127,7 @@ export const DESTINATIONS: DestinationCard[] = [
     id: "everest",
     name: "Everest & Khumbu",
     tagline: "Top of the world, Sherpa culture & high mountain passes",
-    image: "/assets/places/everest.webp",
+    image: "/assets/places/Everest.webp",
     tourCount: 28,
     stayCount: 32,
     altitude: "5,364 m",

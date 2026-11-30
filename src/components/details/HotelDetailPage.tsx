@@ -2,21 +2,14 @@ import React, { useState } from 'react';
 import { 
   Star, 
   MapPin, 
-  Calendar, 
   Users, 
   ArrowLeft, 
   Check, 
-  Coffee, 
-  Wifi, 
-  Tv, 
-  ShieldCheck, 
-  Sparkles,
-  BedDouble,
-  Maximize2
+  BedDouble
 } from 'lucide-react';
 import { HotelItem, HotelRoom, AppView } from '../../types';
 import { formatNPR } from '../../lib/utils';
-import { toast } from 'sonner';
+import { validateStayDates } from '../../domain/hotel';
 
 interface HotelDetailPageProps {
   hotel: HotelItem;
@@ -31,7 +24,8 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({ hotel, onNavig
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   // Nights calculation
-  const nights = 3; // default for simplicity in prototype
+  const dateValidation = validateStayDates(checkInDate, checkOutDate);
+  const nights = dateValidation.nights;
   const selectedRoom = hotel.rooms.find((r) => r.id === selectedRoomId) || hotel.rooms[0];
   const totalAmount = selectedRoom ? selectedRoom.priceNPR * nights : hotel.startingPriceNPR * nights;
 
@@ -241,35 +235,43 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({ hotel, onNavig
               </div>
 
               {/* Dates */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-2xl border border-[#E8EAF0] bg-[#FDFDFE]">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8F9BB3] mb-1">
-                    Check-in
-                  </label>
-                  <input
-                    type="date"
-                    value={checkInDate}
-                    onChange={(e) => setCheckInDate(e.target.value)}
-                    className="w-full bg-transparent text-xs font-bold text-[#101D45] focus:outline-none cursor-pointer"
-                  />
+              <div className="space-y-2">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="p-3 rounded-2xl border border-[#E8EAF0] bg-[#FDFDFE]">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8F9BB3] mb-1">
+                      Check-in
+                    </label>
+                    <input
+                      type="date"
+                      value={checkInDate}
+                      onChange={(e) => setCheckInDate(e.target.value)}
+                      className="w-full bg-transparent text-xs font-bold text-[#101D45] focus:outline-none cursor-pointer"
+                    />
+                  </div>
+                  <div className="p-3 rounded-2xl border border-[#E8EAF0] bg-[#FDFDFE]">
+                    <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8F9BB3] mb-1">
+                      Check-out
+                    </label>
+                    <input
+                      type="date"
+                      value={checkOutDate}
+                      min={checkInDate}
+                      onChange={(e) => setCheckOutDate(e.target.value)}
+                      className="w-full bg-transparent text-xs font-bold text-[#101D45] focus:outline-none cursor-pointer"
+                    />
+                  </div>
                 </div>
-                <div className="p-3 rounded-2xl border border-[#E8EAF0] bg-[#FDFDFE]">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8F9BB3] mb-1">
-                    Check-out
-                  </label>
-                  <input
-                    type="date"
-                    value={checkOutDate}
-                    onChange={(e) => setCheckOutDate(e.target.value)}
-                    className="w-full bg-transparent text-xs font-bold text-[#101D45] focus:outline-none cursor-pointer"
-                  />
-                </div>
+                {!dateValidation.valid && (
+                  <p role="alert" className="text-xs font-semibold text-[#DC2626]">
+                    {dateValidation.error}
+                  </p>
+                )}
               </div>
 
               {/* Price Calculation */}
               <div className="space-y-2 pt-2 border-t border-[#E8EAF0] text-xs text-[#57647E]">
                 <div className="flex justify-between">
-                  <span>{formatNPR(selectedRoom?.priceNPR || 0)} × {nights} Nights</span>
+                  <span>{formatNPR(selectedRoom?.priceNPR || 0)} × {nights} {nights === 1 ? 'Night' : 'Nights'}</span>
                   <span className="font-semibold text-[#101D45]">{formatNPR(totalAmount)}</span>
                 </div>
                 <div className="flex justify-between">
@@ -284,8 +286,9 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({ hotel, onNavig
 
               <button
                 type="button"
-                onClick={() => selectedRoom && onProceedCheckout(hotel, selectedRoom, checkInDate, checkOutDate, nights)}
-                className="w-full py-4 rounded-2xl bg-[#F45B18] hover:bg-[#DF4810] text-white font-bold text-sm shadow-md transition-all active:scale-[0.98]"
+                disabled={!dateValidation.valid || !selectedRoom}
+                onClick={() => dateValidation.valid && selectedRoom && onProceedCheckout(hotel, selectedRoom, checkInDate, checkOutDate, nights)}
+                className="w-full py-4 rounded-2xl bg-[#F45B18] hover:bg-[#DF4810] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md transition-all active:scale-[0.98]"
               >
                 Reserve Stay
               </button>

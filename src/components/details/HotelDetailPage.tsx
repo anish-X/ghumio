@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import { 
   Star, 
   MapPin, 
@@ -7,17 +8,16 @@ import {
   Check, 
   BedDouble
 } from 'lucide-react';
-import { HotelItem, HotelRoom, AppView } from '../../types';
+import { HotelItem, HotelRoom } from '../../types';
 import { formatNPR } from '../../lib/utils';
 import { validateStayDates } from '../../domain/hotel';
 
 interface HotelDetailPageProps {
   hotel: HotelItem;
-  onNavigate: (view: AppView) => void;
   onProceedCheckout: (hotel: HotelItem, room: HotelRoom, checkIn: string, checkOut: string, nights: number) => void;
 }
 
-export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({ hotel, onNavigate, onProceedCheckout }) => {
+export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({ hotel, onProceedCheckout }) => {
   const [selectedRoomId, setSelectedRoomId] = useState<string>(hotel.rooms[0]?.id || '');
   const [checkInDate, setCheckInDate] = useState('2026-11-10');
   const [checkOutDate, setCheckOutDate] = useState('2026-11-13');
@@ -35,13 +35,13 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({ hotel, onNavig
         
         {/* Back Navigation */}
         <div className="pb-6 border-b border-[#E8EAF0]">
-          <button
-            onClick={() => onNavigate({ type: 'search', category: 'hotels' })}
+          <Link
+            to="/search/hotels"
             className="inline-flex items-center gap-2 text-xs font-bold text-[#101D45] hover:text-[#1769F5] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Hotels & Stays</span>
-          </button>
+          </Link>
         </div>
 
         {/* Title & Location Header */}

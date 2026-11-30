@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import { 
   User, 
   Mail, 
@@ -11,14 +12,9 @@ import {
   Save, 
   ArrowLeft 
 } from 'lucide-react';
-import { AppView } from '../../types';
 import { toast } from 'sonner';
 
-interface ProfilePageProps {
-  onNavigate: (view: AppView) => void;
-}
-
-export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
+export const ProfilePage: React.FC = () => {
   const [name, setName] = useState('Aarav Sharma');
   const [email, setEmail] = useState('aarav.sharma@example.com');
   const [phone, setPhone] = useState('+977 9841234567');
@@ -38,13 +34,13 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
         
         {/* Navigation */}
         <div className="pb-6 border-b border-[#E8EAF0]">
-          <button
-            onClick={() => onNavigate({ type: 'home' })}
+          <Link
+            to="/"
             className="inline-flex items-center gap-2 text-xs font-bold text-[#101D45] hover:text-[#1769F5]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Discovery</span>
-          </button>
+          </Link>
         </div>
 
         <div className="pt-6 pb-6">

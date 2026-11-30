@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import { 
   Clock, 
   MapPin, 
@@ -14,18 +15,17 @@ import {
   Share2,
   Heart
 } from 'lucide-react';
-import { TourItem, AppView } from '../../types';
+import { TourItem } from '../../types';
 import { formatNPR } from '../../lib/utils';
 import { toast } from 'sonner';
 import { useWishlist } from '../../context/WishlistContext';
 
 interface TourDetailPageProps {
   tour: TourItem;
-  onNavigate: (view: AppView) => void;
   onProceedCheckout: (tour: TourItem, date: string, travelers: number) => void;
 }
 
-export const TourDetailPage: React.FC<TourDetailPageProps> = ({ tour, onNavigate, onProceedCheckout }) => {
+export const TourDetailPage: React.FC<TourDetailPageProps> = ({ tour, onProceedCheckout }) => {
   const [selectedDate, setSelectedDate] = useState('2026-11-15');
   const [travelersCount, setTravelersCount] = useState(2);
   const [expandedDay, setExpandedDay] = useState<number | null>(1);
@@ -80,13 +80,13 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({ tour, onNavigate
         
         {/* Navigation Breadcrumb & Back */}
         <div className="flex items-center justify-between pb-6 border-b border-[#E8EAF0]">
-          <button
-            onClick={() => onNavigate({ type: 'search', category: 'tours' })}
+          <Link
+            to="/search/tours"
             className="inline-flex items-center gap-2 text-xs font-bold text-[#101D45] hover:text-[#1769F5] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Himalayan Tours</span>
-          </button>
+          </Link>
 
           <div className="flex items-center gap-2">
             <button 

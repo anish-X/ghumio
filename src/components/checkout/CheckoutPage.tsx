@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { 
   ShieldCheck, 
   ArrowLeft, 
@@ -15,25 +16,16 @@ import {
   Users,
   Armchair
 } from 'lucide-react';
-import { AppView, BookingRecord, ServiceCategory } from '../../types';
+import { BookingRecord, TourItem, HotelItem, BusItem, ActivityItem } from '../../types';
 import { formatNPR } from '../../lib/utils';
 import { toast } from 'sonner';
+import { useBookings } from '../../context/BookingsContext';
+import { NotFoundPage } from '../common/NotFoundPage';
 
-interface CheckoutPageProps {
-  itemType: ServiceCategory;
-  itemData: any; // TourItem | HotelItem | BusItem | ActivityItem
-  prefillData?: any;
-  onNavigate: (view: AppView) => void;
-  onBookingCompleted: (newBooking: BookingRecord) => void;
-}
+export const CheckoutPage: React.FC = () => {
+  const navigate = useNavigate();
+  const { checkoutDraft, addBooking, setCheckoutDraft } = useBookings();
 
-export const CheckoutPage: React.FC<CheckoutPageProps> = ({
-  itemType,
-  itemData,
-  prefillData = {},
-  onNavigate,
-  onBookingCompleted,
-}) => {
   // Form fields
   const [fullName, setFullName] = useState('Aarav Sharma');
   const [email, setEmail] = useState('aarav.sharma@example.com');
@@ -47,10 +39,29 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   const [paymentMethod, setPaymentMethod] = useState<'fonepay' | 'esewa' | 'khalti' | 'card' | 'pay_at_desk'>('fonepay');
   const [isProcessing, setIsProcessing] = useState(false);
 
+  if (!checkoutDraft) {
+    return (
+      <NotFoundPage
+        title="No active checkout session"
+        description="Please choose a tour, hotel room, bus seat, or activity first to proceed to checkout."
+        backTo="/"
+        backLabel="Browse Marketplace"
+      />
+    );
+  }
+
+  const { itemType, itemData, prefillData = {} } = checkoutDraft;
+
   // Calculation based on itemType
-  const title = itemData?.title || itemData?.operator || 'Nepal Travel Service';
-  const image = itemData?.images?.[0] || '/assets/placeholders/ghumio-placeholder.svg';
-  const destination = itemData?.destination || itemData?.to || 'Nepal';
+  const title =
+    itemType === 'bus'
+      ? (itemData as BusItem).operator
+      : (itemData as TourItem | HotelItem | ActivityItem).title;
+  const image = itemData.images?.[0] || '/assets/placeholders/ghumio-placeholder.svg';
+  const destination =
+    itemType === 'bus'
+      ? (itemData as BusItem).to
+      : (itemData as TourItem | HotelItem | ActivityItem).destination;
   const travelDate = prefillData.date || prefillData.checkIn || '2026-11-15';
   const returnDate = prefillData.checkOut || undefined;
 
@@ -59,20 +70,20 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
   if (itemType === 'tours') {
     const trekkers = prefillData.travelers || 2;
-    baseAmount = (itemData?.priceNPR || 68500) * trekkers;
+    baseAmount = (itemData as TourItem).priceNPR * trekkers;
     quantityText = `${trekkers} Adult Trekker(s)`;
   } else if (itemType === 'hotels') {
     const nights = prefillData.nights || 3;
-    const roomPrice = prefillData.room?.priceNPR || itemData?.startingPriceNPR || 22000;
+    const roomPrice = prefillData.room?.priceNPR || (itemData as HotelItem).startingPriceNPR;
     baseAmount = roomPrice * nights;
     quantityText = `${prefillData.room?.name || 'Selected Room'} (${nights} Nights)`;
   } else if (itemType === 'bus') {
-    const seats = prefillData.seats || ['3C'];
-    baseAmount = prefillData.totalFare || (itemData?.priceNPR || 1850) * seats.length;
+    const seats = prefillData.seats || [];
+    baseAmount = prefillData.totalFare || (itemData as BusItem).priceNPR * Math.max(1, seats.length);
     quantityText = `${seats.length} VIP Seat(s): ${seats.join(', ')}`;
   } else {
     const count = prefillData.participants || 1;
-    baseAmount = (itemData?.priceNPR || 8500) * count;
+    baseAmount = (itemData as ActivityItem).priceNPR * count;
     quantityText = `${count} Participant(s) • ${prefillData.timeSlot || '09:30 AM'}`;
   }
 
@@ -137,9 +148,10 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         createdAt: new Date().toISOString().split('T')[0]
       };
 
-      onBookingCompleted(newBooking);
+      addBooking(newBooking);
+      setCheckoutDraft(null);
       toast.success('Simulated booking confirmed! Voucher generated.');
-      onNavigate({ type: 'booking-success', bookingId: newBooking.id });
+      navigate(`/bookings/${encodeURIComponent(newBooking.id)}/success`);
     }, 1200);
   };
 
@@ -149,13 +161,13 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         
         {/* Back navigation */}
         <div className="pb-6 border-b border-[#E8EAF0] flex items-center justify-between">
-          <button
-            onClick={() => onNavigate({ type: 'home' })}
+          <Link
+            to="/"
             className="inline-flex items-center gap-2 text-xs font-bold text-[#101D45] hover:text-[#1769F5] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Cancel and return to marketplace</span>
-          </button>
+          </Link>
 
           <div className="flex items-center gap-2 text-xs font-bold text-[#15803D]">
             <ShieldCheck className="w-4 h-4" />

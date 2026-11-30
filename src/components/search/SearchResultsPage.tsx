@@ -1,108 +1,73 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Compass, 
-  Hotel, 
-  Bus, 
-  Sparkles, 
-  Filter, 
-  X, 
-  Star, 
-  MapPin, 
-  Clock, 
+import React, { useState, useMemo } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import {
+  Compass,
+  Hotel,
+  Bus,
+  Sparkles,
+  Filter,
+  X,
+  Star,
+  MapPin,
+  Clock,
   RotateCcw,
   SlidersHorizontal,
-  Armchair
+  Armchair,
 } from 'lucide-react';
-import { ServiceCategory, AppView } from '../../types';
+import { ServiceCategory } from '../../types';
 import { TOURS_DATA, HOTELS_DATA, BUSES_DATA, ACTIVITIES_DATA } from '../../data/mockData';
 import { formatNPR } from '../../lib/utils';
 import {
-  DEFAULT_MAX_PRICE,
   SortOption,
   filterAndSortActivities,
   filterAndSortBuses,
   filterAndSortHotels,
   filterAndSortTours,
 } from '../../domain/filters';
+import {
+  DEFAULT_MAX_PRICE,
+  ParsedSearchParams,
+  buildSearchQueryParams,
+  isValidServiceCategory,
+  parseSearchQueryParams,
+} from '../../domain/routing';
 import { FilterPanel } from './FilterPanel';
+import { NotFoundPage } from '../common/NotFoundPage';
 
-interface SearchResultsPageProps {
-  initialCategory: ServiceCategory;
-  initialQuery?: string;
-  initialDestination?: string;
-  onNavigate: (view: AppView) => void;
-}
-
-export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
-  initialCategory,
-  initialQuery = '',
-  initialDestination = '',
-  onNavigate,
-}) => {
-  const [activeCategory, setActiveCategory] = useState<ServiceCategory>(initialCategory);
-  const [searchQuery, setSearchQuery] = useState(initialQuery);
-  const [selectedDestination, setSelectedDestination] = useState(initialDestination);
+export const SearchResultsPage: React.FC = () => {
+  const { category } = useParams<{ category: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
-  const [sortBy, setSortBy] = useState<SortOption>('recommended');
 
-  // Filter States
-  const [maxPrice, setMaxPrice] = useState<number>(DEFAULT_MAX_PRICE);
-  const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
-  const [selectedPropertyType, setSelectedPropertyType] = useState<string>('All');
-  const [selectedBusType, setSelectedBusType] = useState<string>('All');
-  const [selectedActivityCategory, setSelectedActivityCategory] = useState<string>('All');
-  const [minRating, setMinRating] = useState<number>(0);
+  const validCategory: ServiceCategory | null = isValidServiceCategory(category) ? category : null;
+  const activeCategory: ServiceCategory = validCategory ?? 'tours';
 
-  // Sync state whenever props change (e.g. clicking Tours, Hotels, Bus Tickets in Header)
-  useEffect(() => {
-    setActiveCategory(initialCategory);
-    setSearchQuery(initialQuery);
-    setSelectedDestination(initialDestination);
-    setMaxPrice(DEFAULT_MAX_PRICE);
-    setSelectedDifficulty('All');
-    setSelectedPropertyType('All');
-    setSelectedBusType('All');
-    setSelectedActivityCategory('All');
-    setMinRating(0);
-  }, [initialCategory, initialQuery, initialDestination]);
+  const parsed = useMemo(() => parseSearchQueryParams(searchParams), [searchParams]);
 
-  // Reset Filters
+  const updateSearchState = (patch: Partial<ParsedSearchParams>) => {
+    const next = { ...parsed, ...patch };
+    setSearchParams(buildSearchQueryParams(next), { replace: true });
+  };
+
   const handleResetFilters = () => {
-    setMaxPrice(DEFAULT_MAX_PRICE);
-    setSelectedDifficulty('All');
-    setSelectedPropertyType('All');
-    setSelectedBusType('All');
-    setSelectedActivityCategory('All');
-    setMinRating(0);
-    setSearchQuery('');
-    setSelectedDestination('');
+    setSearchParams(new URLSearchParams(), { replace: true });
   };
 
   const filterState = useMemo(
     () => ({
       category: activeCategory,
-      query: searchQuery,
-      destination: selectedDestination,
-      maxPrice,
-      difficulty: selectedDifficulty,
-      propertyType: selectedPropertyType,
-      busType: selectedBusType,
-      activityCategory: selectedActivityCategory,
-      minRating,
-      sortBy,
+      query: parsed.query,
+      destination: parsed.destination,
+      maxPrice: parsed.maxPrice,
+      difficulty: parsed.difficulty,
+      propertyType: parsed.propertyType,
+      busType: parsed.busType,
+      activityCategory: parsed.activityCategory,
+      minRating: parsed.minRating,
+      sortBy: parsed.sortBy,
     }),
-    [
-      activeCategory,
-      searchQuery,
-      selectedDestination,
-      maxPrice,
-      selectedDifficulty,
-      selectedPropertyType,
-      selectedBusType,
-      selectedActivityCategory,
-      minRating,
-      sortBy,
-    ]
+    [activeCategory, parsed]
   );
 
   const filteredTours = useMemo(() => filterAndSortTours(TOURS_DATA, filterState), [filterState]);
@@ -113,11 +78,20 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
     [filterState]
   );
 
-  const currentCount = 
+  const currentCount =
     activeCategory === 'tours' ? filteredTours.length :
     activeCategory === 'hotels' ? filteredHotels.length :
     activeCategory === 'bus' ? filteredBuses.length :
     filteredActivities.length;
+
+  if (!validCategory) {
+    return (
+      <NotFoundPage
+        title="Travel category not found"
+        description={`"${category ?? ''}" is not a valid Ghumio category. Try exploring tours, hotels, buses, or activities.`}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#FFFCF7] py-8 sm:py-12">
@@ -127,13 +101,13 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E8EAF0]">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-[#8F9BB3] mb-1">
-              <button onClick={() => onNavigate({ type: 'home' })} className="hover:text-[#101D45]">Home</button>
+              <Link to="/" className="hover:text-[#101D45]">Home</Link>
               <span>/</span>
               <span className="capitalize text-[#101D45]">{activeCategory}</span>
-              {selectedDestination && (
+              {parsed.destination && (
                 <>
                   <span>/</span>
-                  <span className="text-[#F45B18]">{selectedDestination}</span>
+                  <span className="text-[#F45B18]">{parsed.destination}</span>
                 </>
               )}
             </div>
@@ -160,10 +134,7 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => {
-                    setActiveCategory(cat.id as ServiceCategory);
-                    onNavigate({ type: 'search', category: cat.id as ServiceCategory });
-                  }}
+                  onClick={() => navigate(`/search/${cat.id}`)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold transition-all whitespace-nowrap ${
                     active
                       ? 'bg-[#101D45] text-white shadow-sm'
@@ -182,6 +153,7 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
         <div className="py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <button
+              type="button"
               onClick={() => setMobileFilterOpen(true)}
               className="lg:hidden flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#E8EAF0] text-xs font-bold text-[#101D45]"
             >
@@ -191,8 +163,8 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
 
             {/* Quick Filter: Region */}
             <select
-              value={selectedDestination}
-              onChange={(e) => setSelectedDestination(e.target.value)}
+              value={parsed.destination}
+              onChange={(e) => updateSearchState({ destination: e.target.value })}
               className="px-3 py-2 rounded-xl bg-white border border-[#E8EAF0] text-xs font-semibold text-[#101D45] focus:outline-none"
             >
               <option value="">All Regions</option>
@@ -205,8 +177,9 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
               <option value="Bandipur">Bandipur</option>
             </select>
 
-            {(selectedDestination || searchQuery || selectedDifficulty !== 'All' || minRating > 0) && (
+            {(parsed.destination || parsed.query || parsed.difficulty !== 'All' || parsed.minRating > 0 || parsed.maxPrice < DEFAULT_MAX_PRICE) && (
               <button
+                type="button"
                 onClick={handleResetFilters}
                 className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#DC2626] hover:bg-[#FEE2E2]/40 transition-colors"
               >
@@ -220,8 +193,8 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
           <div className="flex items-center gap-2">
             <span className="text-xs text-[#8F9BB3] font-medium hidden sm:inline">Sort by:</span>
             <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              value={parsed.sortBy}
+              onChange={(e) => updateSearchState({ sortBy: e.target.value as SortOption })}
               className="px-3.5 py-2 rounded-xl bg-white border border-[#E8EAF0] text-xs font-bold text-[#101D45] focus:outline-none cursor-pointer"
             >
               <option value="recommended">Featured / Most Popular</option>
@@ -242,25 +215,25 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
                 <Filter className="w-4 h-4 text-[#F45B18]" />
                 <span>Filter Experiences</span>
               </div>
-              <button onClick={handleResetFilters} className="text-xs text-[#1769F5] hover:underline font-semibold">
+              <button type="button" onClick={handleResetFilters} className="text-xs text-[#1769F5] hover:underline font-semibold">
                 Clear all
               </button>
             </div>
 
             <FilterPanel
               activeCategory={activeCategory}
-              maxPrice={maxPrice}
-              onMaxPriceChange={setMaxPrice}
-              selectedDifficulty={selectedDifficulty}
-              onDifficultyChange={setSelectedDifficulty}
-              selectedPropertyType={selectedPropertyType}
-              onPropertyTypeChange={setSelectedPropertyType}
-              selectedBusType={selectedBusType}
-              onBusTypeChange={setSelectedBusType}
-              selectedActivityCategory={selectedActivityCategory}
-              onActivityCategoryChange={setSelectedActivityCategory}
-              minRating={minRating}
-              onMinRatingChange={setMinRating}
+              maxPrice={parsed.maxPrice}
+              onMaxPriceChange={(v) => updateSearchState({ maxPrice: v })}
+              selectedDifficulty={parsed.difficulty}
+              onDifficultyChange={(v) => updateSearchState({ difficulty: v })}
+              selectedPropertyType={parsed.propertyType}
+              onPropertyTypeChange={(v) => updateSearchState({ propertyType: v })}
+              selectedBusType={parsed.busType}
+              onBusTypeChange={(v) => updateSearchState({ busType: v })}
+              selectedActivityCategory={parsed.activityCategory}
+              onActivityCategoryChange={(v) => updateSearchState({ activityCategory: v })}
+              minRating={parsed.minRating}
+              onMinRatingChange={(v) => updateSearchState({ minRating: v })}
               radioNamePrefix="desktop"
             />
           </aside>
@@ -293,7 +266,7 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
                 {filteredTours.map((tour) => (
                   <div
                     key={tour.id}
-                    onClick={() => onNavigate({ type: 'tour-detail', id: tour.id })}
+                    onClick={() => navigate(`/tours/${tour.id}`)}
                     className="group bg-white rounded-3xl overflow-hidden border border-[#E8EAF0] shadow-card card-hover-lift cursor-pointer flex flex-col justify-between"
                   >
                     <div>
@@ -354,7 +327,7 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
                 {filteredHotels.map((hotel) => (
                   <div
                     key={hotel.id}
-                    onClick={() => onNavigate({ type: 'hotel-detail', id: hotel.id })}
+                    onClick={() => navigate(`/hotels/${hotel.id}`)}
                     className="group bg-white rounded-3xl overflow-hidden border border-[#E8EAF0] shadow-card card-hover-lift cursor-pointer flex flex-col justify-between"
                   >
                     <div>
@@ -405,7 +378,13 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
                 {filteredBuses.map((bus) => (
                   <div
                     key={bus.id}
-                    onClick={() => onNavigate({ type: 'bus-detail', id: bus.id })}
+                    onClick={() =>
+                      navigate(
+                        parsed.date
+                          ? `/buses/${bus.id}?date=${encodeURIComponent(parsed.date)}`
+                          : `/buses/${bus.id}`
+                      )
+                    }
                     className="group bg-white rounded-3xl p-5 border border-[#E8EAF0] hover:border-[#1769F5]/40 shadow-sm hover:shadow-card transition-all cursor-pointer"
                   >
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -449,7 +428,7 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
                 {filteredActivities.map((act) => (
                   <div
                     key={act.id}
-                    onClick={() => onNavigate({ type: 'activity-detail', id: act.id })}
+                    onClick={() => navigate(`/activities/${act.id}`)}
                     className="group bg-white rounded-3xl overflow-hidden border border-[#E8EAF0] shadow-card card-hover-lift cursor-pointer flex flex-col justify-between"
                   >
                     <div>
@@ -533,18 +512,18 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
 
               <FilterPanel
                 activeCategory={activeCategory}
-                maxPrice={maxPrice}
-                onMaxPriceChange={setMaxPrice}
-                selectedDifficulty={selectedDifficulty}
-                onDifficultyChange={setSelectedDifficulty}
-                selectedPropertyType={selectedPropertyType}
-                onPropertyTypeChange={setSelectedPropertyType}
-                selectedBusType={selectedBusType}
-                onBusTypeChange={setSelectedBusType}
-                selectedActivityCategory={selectedActivityCategory}
-                onActivityCategoryChange={setSelectedActivityCategory}
-                minRating={minRating}
-                onMinRatingChange={setMinRating}
+                maxPrice={parsed.maxPrice}
+                onMaxPriceChange={(v) => updateSearchState({ maxPrice: v })}
+                selectedDifficulty={parsed.difficulty}
+                onDifficultyChange={(v) => updateSearchState({ difficulty: v })}
+                selectedPropertyType={parsed.propertyType}
+                onPropertyTypeChange={(v) => updateSearchState({ propertyType: v })}
+                selectedBusType={parsed.busType}
+                onBusTypeChange={(v) => updateSearchState({ busType: v })}
+                selectedActivityCategory={parsed.activityCategory}
+                onActivityCategoryChange={(v) => updateSearchState({ activityCategory: v })}
+                minRating={parsed.minRating}
+                onMinRatingChange={(v) => updateSearchState({ minRating: v })}
                 radioNamePrefix="mobile"
                 showReassurance={false}
               />

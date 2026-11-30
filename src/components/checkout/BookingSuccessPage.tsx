@@ -1,27 +1,34 @@
 import React from 'react';
+import { Link, useParams } from 'react-router';
 import { 
   CheckCircle2, 
   Download, 
   Printer, 
   MapPin, 
-  Calendar, 
-  Users, 
   QrCode, 
   Luggage, 
   ArrowRight,
-  ShieldCheck,
-  Share2
 } from 'lucide-react';
-import { BookingRecord, AppView } from '../../types';
 import { formatNPR } from '../../lib/utils';
 import { toast } from 'sonner';
+import { useBookings } from '../../context/BookingsContext';
+import { NotFoundPage } from '../common/NotFoundPage';
 
-interface BookingSuccessPageProps {
-  booking: BookingRecord;
-  onNavigate: (view: AppView) => void;
-}
+export const BookingSuccessPage: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const { getBookingById } = useBookings();
+  const booking = id ? getBookingById(id) : undefined;
 
-export const BookingSuccessPage: React.FC<BookingSuccessPageProps> = ({ booking, onNavigate }) => {
+  if (!booking) {
+    return (
+      <NotFoundPage
+        title="Booking reference not found"
+        description="We could not locate that booking confirmation. View your saved trips or return home."
+        backTo="/trips"
+        backLabel="Go to My Trips"
+      />
+    );
+  }
   const handlePrint = () => {
     window.print();
   };
@@ -136,21 +143,21 @@ export const BookingSuccessPage: React.FC<BookingSuccessPageProps> = ({ booking,
 
           {/* Action Buttons */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              onClick={() => onNavigate({ type: 'my-trips' })}
+            <Link
+              to="/trips"
               className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#101D45] hover:bg-[#1A2A5E] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm"
             >
               <Luggage className="w-4 h-4 text-[#F45B18]" />
               <span>Go to My Trips</span>
-            </button>
+            </Link>
 
-            <button
-              onClick={() => onNavigate({ type: 'home' })}
+            <Link
+              to="/"
               className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white border border-[#E8EAF0] hover:bg-[#F7F8FA] text-[#101D45] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
             >
               <span>Explore More of Nepal</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </Link>
           </div>
 
           <div className="mt-6 text-[11px] text-[#8F9BB3]">

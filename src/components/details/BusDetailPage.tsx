@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import { 
   Bus, 
   MapPin, 
@@ -9,21 +10,19 @@ import {
   Disc,
   Ticket
 } from 'lucide-react';
-import { BusItem, BusSeat, AppView } from '../../types';
+import { BusItem, BusSeat } from '../../types';
 import { formatNPR } from '../../lib/utils';
 import { toast } from 'sonner';
 
 interface BusDetailPageProps {
   bus: BusItem;
   initialTravelDate?: string;
-  onNavigate: (view: AppView) => void;
   onProceedCheckout: (bus: BusItem, selectedSeatNumbers: string[], totalFare: number, travelDate: string) => void;
 }
 
 export const BusDetailPage: React.FC<BusDetailPageProps> = ({
   bus,
   initialTravelDate = '2026-11-04',
-  onNavigate,
   onProceedCheckout,
 }) => {
   const [selectedSeatNumbers, setSelectedSeatNumbers] = useState<string[]>([]);
@@ -61,13 +60,13 @@ export const BusDetailPage: React.FC<BusDetailPageProps> = ({
         
         {/* Back Link */}
         <div className="pb-6 border-b border-[#E8EAF0]">
-          <button
-            onClick={() => onNavigate({ type: 'search', category: 'bus' })}
+          <Link
+            to="/search/bus"
             className="inline-flex items-center gap-2 text-xs font-bold text-[#101D45] hover:text-[#1769F5] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Tourist Bus Schedules</span>
-          </button>
+          </Link>
         </div>
 
         {/* Header Route & Coach Summary */}

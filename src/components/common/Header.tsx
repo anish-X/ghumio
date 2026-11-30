@@ -1,28 +1,23 @@
 import React, { useState } from 'react';
-import { 
-  Compass, 
-  Hotel, 
-  Bus, 
-  Sparkles, 
-  Luggage, 
-  Menu, 
-  X, 
-  ShieldCheck, 
-  BriefcaseBusiness,
-  ChevronDown,
-  Layers
+import { Link, useLocation, useNavigate } from 'react-router';
+import {
+  Compass,
+  Hotel,
+  Bus,
+  Sparkles,
+  Luggage,
+  Menu,
+  X,
 } from 'lucide-react';
-import { ServiceCategory, AppView } from '../../types';
+import { ServiceCategory } from '../../types';
+import { useBookings } from '../../context/BookingsContext';
+import { buildSearchPath } from '../../domain/routing';
 
-interface HeaderProps {
-  currentView: AppView;
-  onNavigate: (view: AppView) => void;
-  activeTripsCount: number;
-}
-
-export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeTripsCount }) => {
+export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [portalDropdownOpen, setPortalDropdownOpen] = useState(false);
+  const { activeBookingsCount } = useBookings();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const navItems: { label: string; category: ServiceCategory; icon: React.ReactNode }[] = [
     { label: 'Tours', category: 'tours', icon: <Compass className="w-4 h-4" /> },
@@ -32,11 +27,22 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
   ];
 
   const isCategoryActive = (category: ServiceCategory) => {
-    return (currentView.type === 'search' && currentView.category === category) ||
-      (currentView.type === 'tour-detail' && category === 'tours') ||
-      (currentView.type === 'hotel-detail' && category === 'hotels') ||
-      (currentView.type === 'bus-detail' && category === 'bus') ||
-      (currentView.type === 'activity-detail' && category === 'activities');
+    const path = location.pathname;
+    if (path.startsWith(`/search/${category}`)) return true;
+    if (category === 'tours' && path.startsWith('/tours/')) return true;
+    if (category === 'hotels' && path.startsWith('/hotels/')) return true;
+    if (category === 'bus' && path.startsWith('/buses/')) return true;
+    if (category === 'activities' && path.startsWith('/activities/')) return true;
+    return false;
+  };
+
+  const isHome = location.pathname === '/';
+  const isTrips = location.pathname === '/trips';
+  const isProfile = location.pathname === '/profile';
+
+  const handleMobileNav = (to: string) => {
+    setMobileMenuOpen(false);
+    navigate(to);
   };
 
   return (
@@ -50,22 +56,8 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
               Nepal Travel Season Active: Special Autumn & Spring Rates in NPR • 100% Local Operator Guarantee
             </span>
           </div>
-          <div className="hidden sm:flex items-center gap-4 text-slate-300 text-xs">
-            <button 
-              onClick={() => onNavigate({ type: 'supplier-portal' })}
-              className="hover:text-[#FFB91F] transition-colors flex items-center gap-1"
-            >
-              <BriefcaseBusiness className="w-3.5 h-3.5" />
-              Supplier Portal
-            </button>
-            <span className="text-slate-600">|</span>
-            <button 
-              onClick={() => onNavigate({ type: 'admin-dashboard' })}
-              className="hover:text-[#08C5C9] transition-colors flex items-center gap-1"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Admin
-            </button>
+          <div className="hidden sm:flex items-center gap-2 text-slate-300 text-xs">
+            <span>24/7 Nepal Desk: +977 1 4412345</span>
           </div>
         </div>
       </div>
@@ -73,54 +65,53 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
       {/* Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          
           {/* Logo Section */}
           <div className="flex items-center gap-8">
-            <button 
-              onClick={() => onNavigate({ type: 'home' })}
+            <Link
+              to="/"
               className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F45B18] rounded-xl p-1"
               aria-label="Ghumio Home"
             >
               <div className="relative w-10 h-10 rounded-full overflow-hidden shadow-sm flex items-center justify-center bg-white border border-[#E8EAF0]">
-                <img 
-                  src="/assets/ghumio.jpg" 
-                  alt="Ghumio Logo" 
+                <img
+                  src="/assets/ghumio.jpg"
+                  alt="Ghumio Logo"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                   onError={(e) => {
-                    // Fallback to text icon if asset fails
                     (e.target as HTMLElement).style.display = 'none';
                   }}
                 />
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-2xl font-black tracking-tight text-[#101D45] leading-none flex items-center">
-                  Ghum<span className="text-[#101D45]">i</span><span className="text-[#F45B18]">o</span>
+                  Ghum<span className="text-[#101D45]">i</span>
+                  <span className="text-[#F45B18]">o</span>
                 </span>
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-[#8F9BB3] mt-0.5">
                   Nepal Travel Marketplace
                 </span>
               </div>
-            </button>
+            </Link>
 
             {/* Desktop Category Nav (1024px+ so 768px/820px tablets never clip) */}
             <nav className="hidden lg:flex items-center gap-1 ml-2" aria-label="Main Navigation">
-              <button
-                onClick={() => onNavigate({ type: 'home' })}
+              <Link
+                to="/"
                 className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all ${
-                  currentView.type === 'home'
+                  isHome
                     ? 'text-[#101D45] bg-[#F1F4F9]'
                     : 'text-[#57647E] hover:text-[#101D45] hover:bg-[#F7F8FA]'
                 }`}
               >
                 Discover
-              </button>
+              </Link>
 
               {navItems.map((item) => {
                 const active = isCategoryActive(item.category);
                 return (
-                  <button
+                  <Link
                     key={item.category}
-                    onClick={() => onNavigate({ type: 'search', category: item.category })}
+                    to={buildSearchPath(item.category)}
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all ${
                       active
                         ? 'text-[#1769F5] bg-[#EEF4FE]'
@@ -131,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
                       {item.icon}
                     </span>
                     {item.label}
-                  </button>
+                  </Link>
                 );
               })}
             </nav>
@@ -139,30 +130,29 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
 
           {/* Right Actions */}
           <div className="flex items-center gap-3">
-            
             {/* My Trips Action */}
-            <button
-              onClick={() => onNavigate({ type: 'my-trips' })}
+            <Link
+              to="/trips"
               className={`relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all ${
-                currentView.type === 'my-trips'
+                isTrips
                   ? 'border-[#1769F5] text-[#1769F5] bg-[#EEF4FE]'
                   : 'border-[#E8EAF0] text-[#101D45] hover:border-[#D7DBE5] hover:bg-[#F7F8FA]'
               }`}
             >
               <Luggage className="w-4 h-4 text-[#F45B18]" />
               <span className="hidden sm:inline">My Trips</span>
-              {activeTripsCount > 0 && (
+              {activeBookingsCount > 0 && (
                 <span className="inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-[#F45B18] rounded-full">
-                  {activeTripsCount}
+                  {activeBookingsCount}
                 </span>
               )}
-            </button>
+            </Link>
 
             {/* Account Profile Action */}
-            <button
-              onClick={() => onNavigate({ type: 'account-profile' })}
+            <Link
+              to="/profile"
               className={`flex items-center gap-2 p-2 sm:px-3 sm:py-2 rounded-xl text-sm font-semibold border transition-all ${
-                currentView.type === 'account-profile'
+                isProfile
                   ? 'border-[#101D45] bg-[#101D45] text-white'
                   : 'border-[#E8EAF0] text-[#101D45] hover:bg-[#F7F8FA]'
               }`}
@@ -172,59 +162,11 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
                 AS
               </div>
               <span className="hidden md:inline font-medium">Aarav S.</span>
-            </button>
-
-            {/* Portal Switch Dropdown (Supplier / Admin) */}
-            <div className="relative hidden lg:block">
-              <button
-                onClick={() => setPortalDropdownOpen(!portalDropdownOpen)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-[#57647E] bg-[#F7F8FA] border border-[#E8EAF0] hover:text-[#101D45] hover:bg-[#F1F4F9]"
-              >
-                <Layers className="w-3.5 h-3.5 text-[#1769F5]" />
-                <span>Portals</span>
-                <ChevronDown className="w-3 h-3 text-[#8F9BB3]" />
-              </button>
-
-              {portalDropdownOpen && (
-                <div 
-                  className="absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-dropdown border border-[#E8EAF0] py-2 z-50 animate-in fade-in-50 zoom-in-95"
-                  onMouseLeave={() => setPortalDropdownOpen(false)}
-                >
-                  <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8F9BB3]">
-                    Switch Perspective
-                  </div>
-                  <button
-                    onClick={() => {
-                      setPortalDropdownOpen(false);
-                      onNavigate({ type: 'supplier-portal' });
-                    }}
-                    className="w-full text-left px-3.5 py-2 text-sm text-[#101D45] hover:bg-[#F7F8FA] flex items-center gap-2.5"
-                  >
-                    <BriefcaseBusiness className="w-4 h-4 text-[#F45B18]" />
-                    <div>
-                      <div className="font-semibold text-xs">Supplier Dashboard</div>
-                      <div className="text-[11px] text-[#8F9BB3]">Tours & bus fleet operator</div>
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => {
-                      setPortalDropdownOpen(false);
-                      onNavigate({ type: 'admin-dashboard' });
-                    }}
-                    className="w-full text-left px-3.5 py-2 text-sm text-[#101D45] hover:bg-[#F7F8FA] flex items-center gap-2.5"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-[#08C5C9]" />
-                    <div>
-                      <div className="font-semibold text-xs">Platform Admin</div>
-                      <div className="text-[11px] text-[#8F9BB3]">Moderation & platform stats</div>
-                    </div>
-                  </button>
-                </div>
-              )}
-            </div>
+            </Link>
 
             {/* Mobile & Tablet Menu Button */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="lg:hidden p-2 rounded-xl text-[#101D45] hover:bg-[#F7F8FA] focus:outline-none"
               aria-label="Toggle Navigation Menu"
@@ -232,7 +174,6 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-
         </div>
       </div>
 
@@ -241,85 +182,52 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
         <div className="lg:hidden border-t border-[#E8EAF0] bg-white px-4 pt-3 pb-6 space-y-3 shadow-xl">
           <div className="grid grid-cols-2 gap-2">
             <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate({ type: 'home' });
-              }}
+              type="button"
+              onClick={() => handleMobileNav('/')}
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F7F8FA] text-sm font-semibold text-[#101D45]"
             >
               <Compass className="w-4 h-4 text-[#F45B18]" />
               Discover Home
             </button>
             <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate({ type: 'search', category: 'tours' });
-              }}
+              type="button"
+              onClick={() => handleMobileNav('/search/tours')}
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F7F8FA] text-sm font-semibold text-[#101D45]"
             >
               <Compass className="w-4 h-4 text-[#1769F5]" />
               Tours & Treks
             </button>
             <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate({ type: 'search', category: 'hotels' });
-              }}
+              type="button"
+              onClick={() => handleMobileNav('/search/hotels')}
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F7F8FA] text-sm font-semibold text-[#101D45]"
             >
               <Hotel className="w-4 h-4 text-[#08C5C9]" />
               Hotels & Stays
             </button>
             <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate({ type: 'search', category: 'bus' });
-              }}
+              type="button"
+              onClick={() => handleMobileNav('/search/bus')}
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F7F8FA] text-sm font-semibold text-[#101D45]"
             >
               <Bus className="w-4 h-4 text-[#FFB91F]" />
               Bus Tickets
             </button>
             <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate({ type: 'search', category: 'activities' });
-              }}
+              type="button"
+              onClick={() => handleMobileNav('/search/activities')}
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F7F8FA] text-sm font-semibold text-[#101D45]"
             >
               <Sparkles className="w-4 h-4 text-[#F45B18]" />
               Activities
             </button>
             <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate({ type: 'my-trips' });
-              }}
+              type="button"
+              onClick={() => handleMobileNav('/trips')}
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[#EEF4FE] text-sm font-semibold text-[#1769F5]"
             >
               <Luggage className="w-4 h-4 text-[#1769F5]" />
-              My Trips ({activeTripsCount})
-            </button>
-          </div>
-
-          <div className="pt-2 border-t border-[#E8EAF0] flex gap-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate({ type: 'supplier-portal' });
-              }}
-              className="flex-1 py-2 px-3 text-xs font-semibold text-center rounded-xl border border-[#E8EAF0] text-[#101D45]"
-            >
-              Supplier Portal
-            </button>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate({ type: 'admin-dashboard' });
-              }}
-              className="flex-1 py-2 px-3 text-xs font-semibold text-center rounded-xl border border-[#E8EAF0] text-[#101D45]"
-            >
-              Platform Admin
+              My Trips ({activeBookingsCount})
             </button>
           </div>
         </div>

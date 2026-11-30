@@ -1,12 +1,10 @@
 import React from 'react';
-import { ShieldCheck, CheckCircle2, Headphones, Sparkles, Building2, ArrowRight } from 'lucide-react';
-import { AppView } from '../../types';
+import { Link } from 'react-router';
+import { ShieldCheck, Headphones, Sparkles, Building2, ArrowRight } from 'lucide-react';
+import { useSession } from '../../context/SessionContext';
 
-interface TrustAndReassuranceProps {
-  onNavigate: (view: AppView) => void;
-}
-
-export const TrustAndReassurance: React.FC<TrustAndReassuranceProps> = ({ onNavigate }) => {
+export const TrustAndReassurance: React.FC = () => {
+  const { role } = useSession();
   return (
     <section className="py-16 sm:py-24 bg-[#FFFCF7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -75,20 +73,23 @@ export const TrustAndReassurance: React.FC<TrustAndReassuranceProps> = ({ onNavi
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => onNavigate({ type: 'supplier-portal' })}
-                className="px-6 py-3 rounded-2xl bg-[#F45B18] hover:bg-[#DF4810] text-white font-bold text-sm shadow-sm transition-all flex items-center gap-2"
-              >
-                <span>Open Supplier Portal</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={() => onNavigate({ type: 'admin-dashboard' })}
-                className="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-all border border-white/20"
-              >
-                Explore Admin View
-              </button>
+              {role === 'supplier' ? (
+                <Link
+                  to="/partner"
+                  className="px-6 py-3 rounded-2xl bg-[#F45B18] hover:bg-[#DF4810] text-white font-bold text-sm shadow-sm transition-all flex items-center gap-2"
+                >
+                  <span>Open Supplier Portal</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : (
+                <Link
+                  to="/search/tours"
+                  className="px-6 py-3 rounded-2xl bg-[#F45B18] hover:bg-[#DF4810] text-white font-bold text-sm shadow-sm transition-all flex items-center gap-2"
+                >
+                  <span>Browse Verified Operators</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
             </div>
           </div>
         </div>

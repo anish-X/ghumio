@@ -206,6 +206,19 @@ export interface BookingRecord {
   createdAt: string;
 }
 
+export interface CheckoutPrefill {
+  date?: string;
+  travelers?: number;
+  room?: HotelRoom;
+  checkIn?: string;
+  checkOut?: string;
+  nights?: number;
+  seats?: string[];
+  totalFare?: number;
+  timeSlot?: string;
+  participants?: number;
+}
+
 export type AppView =
   | { type: "home" }
   | {
@@ -213,16 +226,17 @@ export type AppView =
       category: ServiceCategory;
       query?: string;
       destination?: string;
+      date?: string;
     }
   | { type: "tour-detail"; id: string }
   | { type: "hotel-detail"; id: string }
-  | { type: "bus-detail"; id: string }
+  | { type: "bus-detail"; id: string; date?: string }
   | { type: "activity-detail"; id: string }
   | {
       type: "checkout";
       itemType: ServiceCategory;
       itemId: string;
-      prefillData?: any;
+      prefillData?: CheckoutPrefill;
     }
   | { type: "booking-success"; bookingId: string }
   | { type: "my-trips" }

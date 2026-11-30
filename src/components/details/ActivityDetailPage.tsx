@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import { 
   Sparkles, 
   MapPin, 
@@ -12,16 +13,15 @@ import {
   Check, 
   AlertTriangle 
 } from 'lucide-react';
-import { ActivityItem, AppView } from '../../types';
+import { ActivityItem } from '../../types';
 import { formatNPR } from '../../lib/utils';
 
 interface ActivityDetailPageProps {
   activity: ActivityItem;
-  onNavigate: (view: AppView) => void;
   onProceedCheckout: (act: ActivityItem, date: string, timeSlot: string, participants: number) => void;
 }
 
-export const ActivityDetailPage: React.FC<ActivityDetailPageProps> = ({ activity, onNavigate, onProceedCheckout }) => {
+export const ActivityDetailPage: React.FC<ActivityDetailPageProps> = ({ activity, onProceedCheckout }) => {
   const [selectedDate, setSelectedDate] = useState('2026-11-05');
   const [selectedTimeSlot, setSelectedTimeSlot] = useState(activity.timeSlots[0] || '09:30 AM');
   const [participantsCount, setParticipantsCount] = useState(1);
@@ -35,13 +35,13 @@ export const ActivityDetailPage: React.FC<ActivityDetailPageProps> = ({ activity
         
         {/* Back Link */}
         <div className="pb-6 border-b border-[#E8EAF0]">
-          <button
-            onClick={() => onNavigate({ type: 'search', category: 'activities' })}
+          <Link
+            to="/search/activities"
             className="inline-flex items-center gap-2 text-xs font-bold text-[#101D45] hover:text-[#1769F5] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Nepal Activities</span>
-          </button>
+          </Link>
         </div>
 
         {/* Title Header */}

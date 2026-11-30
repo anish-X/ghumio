@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
-import { ShieldCheck, MapPin, Phone, Mail, Award, Compass, Heart, ArrowUpRight, ArrowRight, Check } from 'lucide-react';
-import { AppView, ServiceCategory } from '../../types';
+import { Link } from 'react-router';
+import { MapPin, ArrowRight, Check } from 'lucide-react';
+import { buildSearchPath } from '../../domain/routing';
 
-interface FooterProps {
-  onNavigate: (view: AppView) => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC = () => {
   const [subscribed, setSubscribed] = useState(false);
   const [email, setEmail] = useState('');
 
@@ -93,44 +90,44 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h5>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'search', category: 'tours', destination: 'Annapurna' })} 
+                <Link
+                  to={buildSearchPath('tours', { destination: 'Annapurna' })}
                   className="hover:text-white transition-colors"
                 >
                   Annapurna Circuit & Sanctuary
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'search', category: 'tours', destination: 'Everest' })} 
+                <Link
+                  to={buildSearchPath('tours', { destination: 'Everest' })}
                   className="hover:text-white transition-colors"
                 >
                   Everest Base Camp & Heli Return
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'search', category: 'tours', destination: 'Mustang' })} 
+                <Link
+                  to={buildSearchPath('tours', { destination: 'Mustang' })}
                   className="hover:text-white transition-colors"
                 >
                   Upper Mustang Walled Lo Manthang
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'search', category: 'tours', destination: 'Mardi Himal' })} 
+                <Link
+                  to={buildSearchPath('tours', { destination: 'Mardi Himal' })}
                   className="hover:text-white transition-colors"
                 >
                   Mardi Himal Scenic Ridge
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'search', category: 'tours', destination: 'Rara Lake' })} 
+                <Link
+                  to={buildSearchPath('tours', { destination: 'Rara Lake' })}
                   className="hover:text-white transition-colors"
                 >
                   Rara Lake Far-West Expedition
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -142,77 +139,77 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h5>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'search', category: 'hotels', destination: 'Pokhara' })} 
+                <Link
+                  to={buildSearchPath('hotels', { destination: 'Pokhara' })}
                   className="hover:text-white transition-colors"
                 >
                   Fewa Lakeside Luxury Resorts
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'search', category: 'hotels', destination: 'Bandipur' })} 
+                <Link
+                  to={buildSearchPath('hotels', { destination: 'Bandipur' })}
                   className="hover:text-white transition-colors"
                 >
                   Bandipur Heritage Boutique
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'search', category: 'bus' })} 
+                <Link
+                  to="/search/bus"
                   className="hover:text-white transition-colors"
                 >
                   Kathmandu ⇄ Pokhara VIP Bus
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'search', category: 'activities' })} 
+                <Link
+                  to="/search/activities"
                   className="hover:text-white transition-colors"
                 >
                   Tandem Paragliding & Rafting
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Portals */}
+          {/* Traveler Account */}
           <div className="md:col-span-2">
             <h5 className="text-xs font-bold uppercase tracking-wider text-[#1769F5] mb-4">
-              Marketplace Portals
+              Traveler Hub
             </h5>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'my-trips' })} 
+                <Link
+                  to="/trips"
                   className="hover:text-white transition-colors"
                 >
                   My Booked Trips
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'supplier-portal' })} 
-                  className="hover:text-white transition-colors"
-                >
-                  Supplier Portal
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'admin-dashboard' })} 
-                  className="hover:text-white transition-colors"
-                >
-                  Platform Admin
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate({ type: 'account-profile' })} 
+                <Link
+                  to="/profile"
                   className="hover:text-white transition-colors"
                 >
                   Customer Account
-                </button>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/search/tours"
+                  className="hover:text-white transition-colors"
+                >
+                  Explore All Tours
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/search/hotels"
+                  className="hover:text-white transition-colors"
+                >
+                  Explore All Stays
+                </Link>
               </li>
             </ul>
           </div>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router';
 import { 
   Luggage, 
   Calendar, 
@@ -13,17 +14,13 @@ import {
   ShieldCheck,
   FileText
 } from 'lucide-react';
-import { BookingRecord, AppView } from '../../types';
+import { BookingRecord } from '../../types';
 import { formatNPR } from '../../lib/utils';
 import { toast } from 'sonner';
+import { useBookings } from '../../context/BookingsContext';
 
-interface MyTripsPageProps {
-  bookings: BookingRecord[];
-  onNavigate: (view: AppView) => void;
-  onCancelBooking: (bookingId: string) => void;
-}
-
-export const MyTripsPage: React.FC<MyTripsPageProps> = ({ bookings, onNavigate, onCancelBooking }) => {
+export const MyTripsPage: React.FC = () => {
+  const { bookings, cancelBooking } = useBookings();
   const [activeTab, setActiveTab] = useState<'all' | 'upcoming' | 'completed' | 'cancelled'>('upcoming');
   const [selectedBookingForModal, setSelectedBookingForModal] = useState<BookingRecord | null>(null);
   const [cancelModalBooking, setCancelModalBooking] = useState<BookingRecord | null>(null);
@@ -38,7 +35,7 @@ export const MyTripsPage: React.FC<MyTripsPageProps> = ({ bookings, onNavigate, 
 
   const handleConfirmCancel = () => {
     if (cancelModalBooking) {
-      onCancelBooking(cancelModalBooking.id);
+      cancelBooking(cancelModalBooking.id);
       toast.success(`Cancellation request for ${cancelModalBooking.bookingCode} submitted.`);
       setCancelModalBooking(null);
     }
@@ -76,12 +73,12 @@ export const MyTripsPage: React.FC<MyTripsPageProps> = ({ bookings, onNavigate, 
             </p>
           </div>
 
-          <button
-            onClick={() => onNavigate({ type: 'home' })}
+          <Link
+            to="/"
             className="px-4 py-2.5 rounded-2xl bg-[#F45B18] text-white font-bold text-xs sm:text-sm hover:bg-[#DF4810] transition-colors self-start md:self-auto"
           >
             + Book Another Trip
-          </button>
+          </Link>
         </div>
 
         {/* Tabs Filter */}
@@ -120,12 +117,12 @@ export const MyTripsPage: React.FC<MyTripsPageProps> = ({ bookings, onNavigate, 
               <p className="text-xs text-[#57647E] mt-1 max-w-sm mx-auto">
                 Discover Nepal's top destinations or book a tourist VIP sofa bus to get your journey underway.
               </p>
-              <button
-                onClick={() => onNavigate({ type: 'home' })}
-                className="mt-5 px-5 py-2.5 rounded-xl bg-[#101D45] text-white font-bold text-xs hover:bg-[#F45B18]"
+              <Link
+                to="/"
+                className="inline-block mt-5 px-5 py-2.5 rounded-xl bg-[#101D45] text-white font-bold text-xs hover:bg-[#F45B18]"
               >
                 Explore Destinations
-              </button>
+              </Link>
             </div>
           ) : (
             filteredBookings.map((b) => (

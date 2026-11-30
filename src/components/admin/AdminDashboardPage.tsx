@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
 import { 
   BarChart2, 
   RotateCcw, 
@@ -10,16 +11,12 @@ import {
   FileCheck,
   Search
 } from 'lucide-react';
-import { AppView } from '../../types';
 import { ADMIN_STATS } from '../../data/mockData';
 import { formatNPR } from '../../lib/utils';
 import { toast } from 'sonner';
 
-interface AdminDashboardPageProps {
-  onNavigate: (view: AppView) => void;
-}
-
 type AdminTab = 'overview' | 'moderation' | 'suppliers' | 'refunds';
+const ADMIN_TABS: ReadonlySet<string> = new Set(['overview', 'moderation', 'suppliers', 'refunds']);
 
 const REGISTERED_OPERATORS = [
   { name: 'Jagadamba VIP Travels', category: 'Bus Fleet', location: 'Kathmandu / Pokhara', status: 'Active (Tier 1)', rating: 4.92 },
@@ -28,8 +25,10 @@ const REGISTERED_OPERATORS = [
   { name: 'Skyline Paragliding Pokhara', category: 'Air Adventure', location: 'Sarangkot, Pokhara', status: 'Active', rating: 4.96 },
 ];
 
-export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNavigate }) => {
-  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+export const AdminDashboardPage: React.FC = () => {
+  const { tab } = useParams<{ tab?: string }>();
+  const navigate = useNavigate();
+  const activeTab: AdminTab = tab && ADMIN_TABS.has(tab) ? (tab as AdminTab) : 'overview';
   const [operatorSearch, setOperatorSearch] = useState('');
   const [refundRequests, setRefundRequests] = useState([
     {
@@ -90,14 +89,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
       <header className="bg-[#101D45] text-white px-4 sm:px-8 py-3.5 border-b border-[#1A2A5E]">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
-            <button
-              type="button"
-              onClick={() => onNavigate({ type: 'home' })}
+            <Link
+              to="/"
               className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-1.5 text-xs font-semibold shrink-0 whitespace-nowrap"
             >
               <ArrowLeft className="w-4 h-4" />
               <span className="hidden xs:inline sm:inline">Exit Admin</span>
-            </button>
+            </Link>
             <div className="flex items-center gap-2 min-w-0">
               <span className="font-black text-base sm:text-lg text-white shrink-0">Ghumio</span>
               <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#08C5C9] text-[#101D45] whitespace-nowrap shrink-0">
@@ -132,7 +130,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                type="button"
+                onClick={() => navigate(tab.id === 'overview' ? '/admin' : `/admin/${tab.id}`)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                   active
                     ? 'bg-[#101D45] text-white shadow-sm'

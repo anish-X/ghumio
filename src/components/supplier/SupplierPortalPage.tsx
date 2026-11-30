@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
 import { 
   BarChart3, 
   ListPlus, 
@@ -9,16 +10,12 @@ import {
   TrendingUp, 
   X
 } from 'lucide-react';
-import { AppView } from '../../types';
 import { SUPPLIER_LISTINGS } from '../../data/mockData';
 import { formatNPR } from '../../lib/utils';
 import { toast } from 'sonner';
 
-interface SupplierPortalPageProps {
-  onNavigate: (view: AppView) => void;
-}
-
 type SupplierTab = 'overview' | 'listings' | 'availability' | 'finance';
+const SUPPLIER_TABS: ReadonlySet<string> = new Set(['overview', 'listings', 'availability', 'finance']);
 
 interface IncomingSupplierBooking {
   id: string;
@@ -57,8 +54,10 @@ const INITIAL_INCOMING_BOOKINGS: IncomingSupplierBooking[] = [
   },
 ];
 
-export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNavigate }) => {
-  const [activeTab, setActiveTab] = useState<SupplierTab>('overview');
+export const SupplierPortalPage: React.FC = () => {
+  const { tab } = useParams<{ tab?: string }>();
+  const navigate = useNavigate();
+  const activeTab: SupplierTab = tab && SUPPLIER_TABS.has(tab) ? (tab as SupplierTab) : 'overview';
   const [listings, setListings] = useState(SUPPLIER_LISTINGS);
   const [incomingBookings, setIncomingBookings] = useState<IncomingSupplierBooking[]>(INITIAL_INCOMING_BOOKINGS);
   const [listingModalOpen, setListingModalOpen] = useState(false);
@@ -149,13 +148,13 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
           <div className="flex items-center gap-4">
-            <button
-              onClick={() => onNavigate({ type: 'home' })}
+            <Link
+              to="/"
               className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-1.5 text-xs font-semibold"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Marketplace</span>
-            </button>
+            </Link>
 
             <div className="h-4 w-[1px] bg-white/20 hidden sm:block" />
 
@@ -196,7 +195,8 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
+                  type="button"
+                  onClick={() => navigate(tab.id === 'overview' ? '/partner' : `/partner/${tab.id}`)}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                     active
                       ? 'bg-[#101D45] text-white shadow-sm'

@@ -417,8 +417,13 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
                           <span className="text-xs text-[#8F9BB3]">Reg: {bus.busNumber}</span>
                         </div>
                         <h3 className="text-lg font-bold text-[#101D45] mt-1">{bus.operator}</h3>
-                        <div className="text-xs text-[#57647E] mt-1">
-                          Departure: <span className="font-bold text-[#101D45]">{bus.departureTime}</span> from {bus.from} • Arrival: <span className="font-bold text-[#101D45]">{bus.arrivalTime}</span> in {bus.to}
+                        <div className="text-xs text-[#57647E] mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <span>
+                            Departure: <span className="font-bold text-[#101D45] whitespace-nowrap">{bus.departureTime}</span> from {bus.from}
+                          </span>
+                          <span>
+                            Arrival: <span className="font-bold text-[#101D45] whitespace-nowrap">{bus.arrivalTime}</span> in {bus.to}
+                          </span>
                         </div>
                       </div>
 

@@ -110,6 +110,7 @@ export interface BusItem {
   rating: number;
   reviewCount: number;
   amenities: string[];
+  images: string[];
   seats: BusSeat[];
   totalSeats: number;
   availableSeats: number;

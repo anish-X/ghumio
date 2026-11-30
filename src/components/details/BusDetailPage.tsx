@@ -91,27 +91,27 @@ export const BusDetailPage: React.FC<BusDetailPageProps> = ({
           </h1>
 
           <div className="mt-4 p-5 rounded-3xl bg-white border border-[#E8EAF0] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="flex items-center gap-6">
-              <div>
+            <div className="flex items-center justify-between sm:justify-start gap-3 sm:gap-6">
+              <div className="min-w-0">
                 <div className="text-xs text-[#8F9BB3] font-semibold">Departure</div>
-                <div className="text-xl font-black text-[#101D45]">{bus.departureTime}</div>
+                <div className="text-lg sm:text-xl font-black text-[#101D45] whitespace-nowrap">{bus.departureTime}</div>
                 <div className="text-xs font-bold text-[#57647E]">{bus.from}</div>
                 <div className="text-[11px] text-[#8F9BB3]">{bus.departureStation}</div>
               </div>
 
-              <div className="flex flex-col items-center">
-                <span className="text-[11px] font-bold text-[#8F9BB3] mb-1">{bus.duration}</span>
-                <div className="w-20 sm:w-28 h-[2px] bg-[#E8EAF0] flex items-center justify-between">
+              <div className="flex flex-col items-center shrink-0">
+                <span className="text-[11px] font-bold text-[#8F9BB3] mb-1 whitespace-nowrap">{bus.duration}</span>
+                <div className="w-16 sm:w-28 h-[2px] bg-[#E8EAF0] flex items-center justify-between">
                   <span className="w-2 h-2 rounded-full bg-[#101D45]"></span>
                   <Bus className="w-3.5 h-3.5 text-[#F45B18]" />
                   <span className="w-2 h-2 rounded-full bg-[#F45B18]"></span>
                 </div>
-                <span className="text-[10px] text-[#15803D] font-bold mt-1">Air Suspended</span>
+                <span className="text-[10px] text-[#15803D] font-bold mt-1 whitespace-nowrap">Air Suspended</span>
               </div>
 
-              <div>
-                <div className="text-xs text-[#8F9BB3] font-semibold">Estimated Arrival</div>
-                <div className="text-xl font-black text-[#101D45]">{bus.arrivalTime}</div>
+              <div className="min-w-0 text-right sm:text-left">
+                <div className="text-xs text-[#8F9BB3] font-semibold whitespace-nowrap">Est. Arrival</div>
+                <div className="text-lg sm:text-xl font-black text-[#101D45] whitespace-nowrap">{bus.arrivalTime}</div>
                 <div className="text-xs font-bold text-[#57647E]">{bus.to}</div>
                 <div className="text-[11px] text-[#8F9BB3]">{bus.arrivalStation}</div>
               </div>

@@ -88,26 +88,29 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
       
       {/* Top Admin Bar */}
       <header className="bg-[#101D45] text-white px-4 sm:px-8 py-3.5 border-b border-[#1A2A5E]">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <button
+              type="button"
               onClick={() => onNavigate({ type: 'home' })}
-              className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-1.5 text-xs font-semibold"
+              className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-1.5 text-xs font-semibold shrink-0 whitespace-nowrap"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Exit Admin</span>
+              <span className="hidden xs:inline sm:inline">Exit Admin</span>
             </button>
-            <div className="flex items-center gap-2">
-              <span className="font-black text-lg text-white">Ghumio</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#08C5C9] text-[#101D45]">
-                Ops Admin Console
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-black text-base sm:text-lg text-white shrink-0">Ghumio</span>
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#08C5C9] text-[#101D45] whitespace-nowrap shrink-0">
+                Ops Admin
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-slate-300">Nepal Operations Lead: Anish</span>
-            <div className="w-8 h-8 rounded-full bg-[#08C5C9] text-[#101D45] font-black flex items-center justify-center text-xs">
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden sm:inline text-xs font-semibold text-slate-300 whitespace-nowrap">
+              Nepal Operations Lead: Anish
+            </span>
+            <div className="w-8 h-8 rounded-full bg-[#08C5C9] text-[#101D45] font-black flex items-center justify-center text-xs shrink-0">
               AD
             </div>
           </div>

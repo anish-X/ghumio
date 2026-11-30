@@ -16,7 +16,7 @@ export const TravelStorySection: React.FC<TravelStorySectionProps> = ({ onExplor
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden border border-[#E8EAF0] shadow-card bg-[#101D45] aspect-[4/5] sm:aspect-[3/4]">
               <img
-                src="/assets/places/story-himalaya.svg"
+                src="/assets/placeholders/ghumio-placeholder.svg"
                 alt="High Himalayan Trail at Dusk"
                 className="w-full h-full object-cover filter brightness-[0.93] contrast-[1.05]"
               />

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Ghumio photo placeholder">
+  <rect width="800" height="500" fill="#F1F4F9" />
+  <rect x="24" y="24" width="752" height="452" rx="20" fill="#F7F8FA" stroke="#E8EAF0" stroke-width="2" />
+  <g transform="translate(400, 224)">
+    <circle cx="0" cy="0" r="36" fill="#FFFFFF" stroke="#E8EAF0" stroke-width="2" />
+    <path d="M13,-6 H0 V3 H7.5 C6,8.5 1.5,12 -4,12 C-11.5,12 -16.5,6.5 -16.5,-1 C-16.5,-8.5 -11.5,-14 -4,-14 C1,-14 5,-11.5 7,-8 L14,-13 C10,-19 3.5,-22 -4,-22 C-16,-22 -25,-13 -25,-1 C-25,11 -16,20 -4,20 C7.5,20 15.5,12 15.5,-1 C15.5,-3 14.5,-5 13,-6 Z" fill="#101D45" />
+    <circle cx="15" cy="-16" r="4" fill="#F45B18" />
+  </g>
+  <text x="400" y="294" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#57647E">GHUMIO</text>
+  <text x="400" y="318" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#8F9BB3">Verified photo pending upload</text>
+</svg>

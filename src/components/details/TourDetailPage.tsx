@@ -75,7 +75,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({ tour, onNavigate
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFCF7] py-6 sm:py-10">
+    <div className="min-h-screen bg-[#FFFCF7] py-6 pb-24 lg:py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Navigation Breadcrumb & Back */}
@@ -135,19 +135,17 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({ tour, onNavigate
             {tour.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-4 mt-3 text-xs sm:text-sm text-[#57647E]">
-            <span className="flex items-center gap-1 font-semibold text-[#101D45]">
-              <Star className="w-4 h-4 fill-[#FFB91F] text-[#FFB91F]" />
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-3 text-xs sm:text-sm text-[#57647E]">
+            <span className="flex items-center gap-1.5 font-semibold text-[#101D45]">
+              <Star className="w-4 h-4 fill-[#FFB91F] text-[#FFB91F] shrink-0" />
               {tour.rating} ({tour.reviewCount} verified trekker reviews)
             </span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              <MapPin className="w-4 h-4 text-[#F45B18]" />
+            <span className="flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 text-[#F45B18] shrink-0" />
               {tour.destination}, {tour.region}
             </span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              <Clock className="w-4 h-4 text-[#1769F5]" />
+            <span className="flex items-center gap-1.5">
+              <Clock className="w-4 h-4 text-[#1769F5] shrink-0" />
               {tour.duration}
             </span>
           </div>
@@ -422,7 +420,7 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({ tour, onNavigate
       </div>
 
       {/* Sticky Mobile Booking Bottom Bar */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-[#E8EAF0] p-4 z-40 shadow-2xl flex items-center justify-between">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-[#E8EAF0] px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] z-40 shadow-2xl flex items-center justify-between">
         <div>
           <div className="text-[10px] text-[#8F9BB3]">Total for {travelersCount} person(s)</div>
           <div className="text-lg font-black text-[#101D45]">{formatNPR(totalPrice)}</div>

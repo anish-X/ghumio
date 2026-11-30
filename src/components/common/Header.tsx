@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
 import { 
   Compass, 
-  MapPin, 
   Hotel, 
   Bus, 
   Sparkles, 
   Luggage, 
-  User, 
   Menu, 
   X, 
   ShieldCheck, 
@@ -104,8 +102,8 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
               </div>
             </button>
 
-            {/* Desktop Category Nav */}
-            <nav className="hidden md:flex items-center gap-1 ml-4" aria-label="Main Navigation">
+            {/* Desktop Category Nav (1024px+ so 768px/820px tablets never clip) */}
+            <nav className="hidden lg:flex items-center gap-1 ml-2" aria-label="Main Navigation">
               <button
                 onClick={() => onNavigate({ type: 'home' })}
                 className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all ${
@@ -225,10 +223,10 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
               )}
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile & Tablet Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl text-[#101D45] hover:bg-[#F7F8FA] focus:outline-none"
+              className="lg:hidden p-2 rounded-xl text-[#101D45] hover:bg-[#F7F8FA] focus:outline-none"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -238,9 +236,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate, activeT
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile & Tablet Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#E8EAF0] bg-white px-4 pt-3 pb-6 space-y-3 shadow-xl">
+        <div className="lg:hidden border-t border-[#E8EAF0] bg-white px-4 pt-3 pb-6 space-y-3 shadow-xl">
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => {

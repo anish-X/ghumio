@@ -49,7 +49,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
   // Calculation based on itemType
   const title = itemData?.title || itemData?.operator || 'Nepal Travel Service';
-  const image = itemData?.images ? itemData.images[0] : (itemData?.operator ? 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80' : '');
+  const image = itemData?.images?.[0] || '/assets/placeholders/ghumio-placeholder.svg';
   const destination = itemData?.destination || itemData?.to || 'Nepal';
   const travelDate = prefillData.date || prefillData.checkIn || '2026-11-15';
   const returnDate = prefillData.checkOut || undefined;

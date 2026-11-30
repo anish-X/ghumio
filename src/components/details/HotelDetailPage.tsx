@@ -61,14 +61,13 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({ hotel, onNavig
             {hotel.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-4 mt-2 text-xs sm:text-sm text-[#57647E]">
-            <span className="flex items-center gap-1 font-bold text-[#101D45]">
-              <Star className="w-4 h-4 fill-[#FFB91F] text-[#FFB91F]" />
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-2 text-xs sm:text-sm text-[#57647E]">
+            <span className="flex items-center gap-1.5 font-bold text-[#101D45]">
+              <Star className="w-4 h-4 fill-[#FFB91F] text-[#FFB91F] shrink-0" />
               {hotel.rating} ({hotel.reviewCount} reviews)
             </span>
-            <span>•</span>
-            <span className="flex items-center gap-1">
-              <MapPin className="w-4 h-4 text-[#F45B18]" />
+            <span className="flex items-center gap-1.5">
+              <MapPin className="w-4 h-4 text-[#F45B18] shrink-0" />
               {hotel.address}
             </span>
           </div>

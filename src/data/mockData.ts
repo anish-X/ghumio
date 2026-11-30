@@ -116,7 +116,7 @@ export const DESTINATIONS: DestinationCard[] = [
     id: "kathmandu",
     name: "Kathmandu Valley",
     tagline: "Living heritage, medieval squares & artisan alleys",
-    image: "/assets/places/kathmandu.svg",
+    image: "/assets/placeholders/ghumio-placeholder.svg",
     tourCount: 56,
     stayCount: 140,
     altitude: "1,400 m",
@@ -143,7 +143,7 @@ export const DESTINATIONS: DestinationCard[] = [
     id: "chitwan",
     name: "Chitwan National Park",
     tagline: "One-horned rhinos, Bengal tigers & sub-tropical jungle",
-    image: "/assets/places/chitwan.svg",
+    image: "/assets/placeholders/ghumio-placeholder.svg",
     tourCount: 19,
     stayCount: 45,
     altitude: "150 m",
@@ -250,9 +250,9 @@ export const TOURS_DATA: TourItem[] = [
     featured: true,
     badge: "Nepal Bestseller",
     images: [
-      "/assets/places/annapurna.svg",
-      "/assets/places/pokhara.svg",
-      "/assets/places/everest.svg",
+      "/assets/places/annapurna.jpg",
+      "/assets/placeholders/ghumio-placeholder.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
     ],
     overview:
       "Cross the world-renowned Thorong La Pass at 5,416m, journeying through sub-tropical river basins, alpine forests, and the arid trans-Himalayan Tibetan plateau of Mustang.",
@@ -353,9 +353,9 @@ export const TOURS_DATA: TourItem[] = [
     featured: true,
     badge: "Luxury Adventure",
     images: [
-      "/assets/places/everest.svg",
-      "/assets/places/annapurna.svg",
-      "/assets/places/pokhara.svg",
+      "/assets/places/Everest.webp",
+      "/assets/placeholders/ghumio-placeholder.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
     ],
     overview:
       "Stand at the foot of Mount Everest (8,848.86m) and Kala Patthar, then skip the 4-day strenuous downhill hike with an exhilarating direct helicopter flight back from Gorakshep to Lukla/Kathmandu.",
@@ -455,9 +455,9 @@ export const TOURS_DATA: TourItem[] = [
     reviewCount: 76,
     badge: "Popular Short Trek",
     images: [
-      "/assets/places/annapurna.svg",
-      "/assets/places/pokhara.svg",
-      "/assets/places/everest.svg",
+      "/assets/places/mardi.jpg",
+      "/assets/placeholders/ghumio-placeholder.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
     ],
     overview:
       "The ideal short trek from Pokhara. Walk along dramatic elevated mountain ridges directly facing the sacred Machhapuchhre (Fishtail Peak) and Annapurna South.",
@@ -532,9 +532,9 @@ export const TOURS_DATA: TourItem[] = [
     rating: 4.88,
     reviewCount: 64,
     images: [
-      "/assets/places/kathmandu.svg",
-      "/assets/places/pokhara.svg",
-      "/assets/places/annapurna.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
     ],
     overview:
       "Discover 7 UNESCO World Heritage sites across three medieval kingdoms. Experience ancient woodcarving, stone temples, rooftop butter lamps, and authentic Newari banquets.",
@@ -596,9 +596,9 @@ export const HOTELS_DATA: HotelItem[] = [
     startingPriceNPR: 22000,
     featured: true,
     images: [
-      "/assets/places/resort.svg",
-      "/assets/places/pokhara.svg",
-      "/assets/places/annapurna.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
     ],
     overview:
       "Accessible only by handcrafted wooden boat and gentle lake trail, The Pavilions Lake View offers 8 exclusive tented villas blending luxury safari aesthetics with panoramic views of Fewa Lake and Machhapuchhre.",
@@ -632,7 +632,7 @@ export const HOTELS_DATA: HotelItem[] = [
           "Welcome Drink",
         ],
         images: [
-          "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+          "/assets/placeholders/ghumio-placeholder.svg",
         ],
       },
       {
@@ -650,7 +650,7 @@ export const HOTELS_DATA: HotelItem[] = [
           "Bottle of Wine",
         ],
         images: [
-          "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80",
+          "/assets/placeholders/ghumio-placeholder.svg",
         ],
       },
     ],
@@ -668,9 +668,9 @@ export const HOTELS_DATA: HotelItem[] = [
     startingPriceNPR: 29500,
     featured: true,
     images: [
-      "/assets/places/kathmandu.svg",
-      "/assets/places/resort.svg",
-      "/assets/places/pokhara.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
+      "/assets/placeholders/ghumio-placeholder.svg",
     ],
     overview:
       "A living museum of Newari terracotta craft, Dwarika's preserves carved woodworks from the 13th to 16th centuries. Courtyards with brick columns, artisanal handwoven silks, and Krishnarpan multi-course royal feasts.",
@@ -703,7 +703,7 @@ export const HOTELS_DATA: HotelItem[] = [
           "Artisan Toiletries",
         ],
         images: [
-          "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=80",
+          "/assets/placeholders/ghumio-placeholder.svg",
         ],
       },
       {
@@ -720,7 +720,7 @@ export const HOTELS_DATA: HotelItem[] = [
           "Soaking Copper Tub",
         ],
         images: [
-          "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
+          "/assets/placeholders/ghumio-placeholder.svg",
         ],
       },
     ],
@@ -736,7 +736,7 @@ export const HOTELS_DATA: HotelItem[] = [
     rating: 4.93,
     reviewCount: 94,
     startingPriceNPR: 24000,
-    images: ["/assets/places/chitwan.svg", "/assets/places/resort.svg"],
+    images: ["/assets/placeholders/ghumio-placeholder.svg", "/assets/placeholders/ghumio-placeholder.svg"],
     overview:
       "Positioned right on the tranquil confluence of Rapti and Narayani rivers, Barahi offers thatch-roof cottage suites constructed with indigenous bamboo, elephant grass, and stone overlooking rhino crossing points.",
     amenities: [
@@ -764,7 +764,7 @@ export const HOTELS_DATA: HotelItem[] = [
           "Sundowner River Tea",
         ],
         images: [
-          "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+          "/assets/placeholders/ghumio-placeholder.svg",
         ],
       },
     ],
@@ -780,7 +780,7 @@ export const HOTELS_DATA: HotelItem[] = [
     rating: 4.87,
     reviewCount: 78,
     startingPriceNPR: 9500,
-    images: ["/assets/places/kathmandu.svg", "/assets/places/resort.svg"],
+    images: ["/assets/placeholders/ghumio-placeholder.svg", "/assets/placeholders/ghumio-placeholder.svg"],
     overview:
       "A meticulously conserved 18th-century Newari merchant mansion with wooden balconies, low beamed ceilings, brass lanterns, and sweeping views of the Marsyangdi valley and Manaslu peaks.",
     amenities: [
@@ -804,7 +804,7 @@ export const HOTELS_DATA: HotelItem[] = [
         availableRooms: 3,
         perks: ["Traditional Breakfast", "Bazaar View", "Local Guide Tour"],
         images: [
-          "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=1000&q=80",
+          "/assets/placeholders/ghumio-placeholder.svg",
         ],
       },
     ],
@@ -890,6 +890,7 @@ export const BUSES_DATA: BusItem[] = [
       "Suspension Air-Brake Comfort",
       "Onboard Host & Clean Washroom Stops",
     ],
+    images: ["/assets/placeholders/ghumio-placeholder.svg"],
     seats: generateBusSeats("VIP Sofa Seater", 1850),
     totalSeats: 21,
     availableSeats: 16,
@@ -917,6 +918,7 @@ export const BUSES_DATA: BusItem[] = [
       "Large Luggage Compartment",
       "Air Suspended Chassis",
     ],
+    images: ["/assets/placeholders/ghumio-placeholder.svg"],
     seats: generateBusSeats("VIP Sofa Seater", 1750),
     totalSeats: 21,
     availableSeats: 17,
@@ -942,6 +944,7 @@ export const BUSES_DATA: BusItem[] = [
       "Scenic Window Views",
       "Hygienic Highway Lunch Stop",
     ],
+    images: ["/assets/placeholders/ghumio-placeholder.svg"],
     seats: generateBusSeats("Super Deluxe AC", 1200),
     totalSeats: 36,
     availableSeats: 31,
@@ -968,6 +971,7 @@ export const BUSES_DATA: BusItem[] = [
       "Spacious Legroom",
       "Professional Tourist Driver",
     ],
+    images: ["/assets/placeholders/ghumio-placeholder.svg"],
     seats: generateBusSeats("VIP Sofa Seater", 1600),
     totalSeats: 21,
     availableSeats: 18,
@@ -992,6 +996,7 @@ export const BUSES_DATA: BusItem[] = [
       "AC & Audio System",
       "Riverside Restroom Break",
     ],
+    images: ["/assets/placeholders/ghumio-placeholder.svg"],
     seats: generateBusSeats("Super Deluxe AC", 1100),
     totalSeats: 36,
     availableSeats: 32,
@@ -1012,7 +1017,7 @@ export const ACTIVITIES_DATA: ActivityItem[] = [
     rating: 4.96,
     reviewCount: 310,
     featured: true,
-    images: ["/assets/places/paragliding.svg", "/assets/places/pokhara.svg"],
+    images: ["/assets/placeholders/ghumio-placeholder.svg", "/assets/placeholders/ghumio-placeholder.svg"],
     overview:
       "Soar like an eagle alongside thermal currents over Pokhara valley with the full Annapurna range and Machhapuchhre reflecting in Fewa Lake beneath your feet.",
     highlights: [
@@ -1051,7 +1056,7 @@ export const ACTIVITIES_DATA: ActivityItem[] = [
     rating: 4.94,
     reviewCount: 184,
     featured: true,
-    images: ["/assets/places/annapurna.svg", "/assets/places/pokhara.svg"],
+    images: ["/assets/placeholders/ghumio-placeholder.svg", "/assets/placeholders/ghumio-placeholder.svg"],
     overview:
       "Leap off the world's second-highest bungee bridge suspended 228 meters directly above the roaring Kali Gandaki canyon, designed by top Swiss safety engineers.",
     highlights: [
@@ -1087,7 +1092,7 @@ export const ACTIVITIES_DATA: ActivityItem[] = [
     priceNPR: 4800,
     rating: 4.87,
     reviewCount: 145,
-    images: ["/assets/places/pokhara.svg", "/assets/places/annapurna.svg"],
+    images: ["/assets/placeholders/ghumio-placeholder.svg", "/assets/placeholders/ghumio-placeholder.svg"],
     overview:
       'Navigate famous rapids like "Upset", "Surprise", and "Ladies Delight" through deep limestone gorges with swimming breaks in calm sandy coves.',
     highlights: [
@@ -1122,7 +1127,7 @@ export const ACTIVITIES_DATA: ActivityItem[] = [
     rating: 4.92,
     reviewCount: 220,
     featured: true,
-    images: ["/assets/places/everest.svg", "/assets/places/annapurna.svg"],
+    images: ["/assets/placeholders/ghumio-placeholder.svg", "/assets/placeholders/ghumio-placeholder.svg"],
     overview:
       "Fly within 5 nautical miles of Mount Everest, Lhotse, Makalu, and Kanchenjunga aboard a modern ATR-72 pressurized aircraft with cockpit visit during cruise.",
     highlights: [
@@ -1154,7 +1159,7 @@ export const INITIAL_BOOKINGS: BookingRecord[] = [
     serviceType: "tours",
     itemId: "tour-annapurna-circuit",
     itemTitle: "Annapurna Circuit & Thorong La Pass High Trek",
-    itemImage: "/assets/places/annapurna.svg",
+    itemImage: "/assets/placeholders/ghumio-placeholder.svg",
     destination: "Annapurna",
     travelDate: "2026-11-15",
     returnDate: "2026-11-28",
@@ -1184,7 +1189,7 @@ export const INITIAL_BOOKINGS: BookingRecord[] = [
     serviceType: "bus",
     itemId: "bus-ktm-pkr-sofa-jagadamba",
     itemTitle: "Jagadamba VIP Travels (Kathmandu -> Pokhara)",
-    itemImage: "/assets/places/tourist-bus.svg",
+    itemImage: "/assets/placeholders/ghumio-placeholder.svg",
     destination: "Pokhara",
     travelDate: "2026-11-04",
     quantityText: "2 VIP Sofa Seats",
@@ -1213,7 +1218,7 @@ export const INITIAL_BOOKINGS: BookingRecord[] = [
     serviceType: "hotels",
     itemId: "hotel-barahi-chitwan",
     itemTitle: "Barahi Jungle Lodge & Eco Reserve",
-    itemImage: "/assets/places/chitwan.svg",
+    itemImage: "/assets/placeholders/ghumio-placeholder.svg",
     destination: "Chitwan",
     travelDate: "2026-09-12",
     returnDate: "2026-09-15",

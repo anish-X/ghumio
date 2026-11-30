@@ -184,8 +184,8 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 w-full flex-1">
         
         {/* Navigation Tabs */}
-        <div className="flex items-center justify-between border-b border-[#E8EAF0] pb-4 mb-6">
-          <div className="flex items-center gap-2 overflow-x-auto">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#E8EAF0] pb-4 mb-6">
+          <div className="flex items-center gap-2 overflow-x-auto min-w-0 flex-1 pb-1 md:pb-0">
             {([
               { id: 'overview', label: 'Dashboard Overview', icon: <BarChart3 className="w-4 h-4" /> },
               { id: 'listings', label: `My Listings (${listings.length})`, icon: <ListPlus className="w-4 h-4" /> },
@@ -212,7 +212,7 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
 
           <button
             onClick={openCreateModal}
-            className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F45B18] hover:bg-[#DF4810] text-white text-xs font-bold shadow-sm"
+            className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F45B18] hover:bg-[#DF4810] text-white text-xs font-bold shadow-sm shrink-0 self-start md:self-auto"
           >
             <Plus className="w-4 h-4" />
             <span>New Listing</span>
@@ -332,7 +332,8 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
             </div>
 
             <div className="bg-white rounded-2xl border border-[#E8EAF0] shadow-sm overflow-hidden">
-              <table className="w-full text-left text-xs">
+              <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs min-w-[680px]">
                 <thead className="bg-[#F7F8FA] text-[#8F9BB3] uppercase font-bold border-b border-[#E8EAF0]">
                   <tr>
                     <th className="py-3 px-5">Service Title</th>
@@ -372,6 +373,7 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
         )}

@@ -75,24 +75,24 @@ export const BusRoutesSection: React.FC<BusRoutesSectionProps> = ({ onSelectBus,
                   <div className="lg:col-span-5">
                     <div className="flex items-center justify-between max-w-sm">
                       <div className="text-left">
-                        <div className="text-lg sm:text-xl font-bold text-[#101D45]">{bus.departureTime}</div>
+                        <div className="text-lg sm:text-xl font-bold text-[#101D45] whitespace-nowrap">{bus.departureTime}</div>
                         <div className="text-xs text-[#57647E] font-semibold mt-0.5">{bus.from}</div>
                         <div className="text-[10px] text-[#8F9BB3] truncate max-w-[120px]">{bus.departureStation}</div>
                       </div>
 
                       <div className="flex flex-col items-center px-4">
-                        <span className="text-[11px] font-semibold text-[#8F9BB3]">{bus.duration}</span>
+                        <span className="text-[11px] font-semibold text-[#8F9BB3] whitespace-nowrap">{bus.duration}</span>
                         <div className="relative w-28 h-0.5 bg-[#E8EAF0] my-2">
                           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#F45B18]"></div>
                         </div>
-                        <span className="text-[10px] text-[#1769F5] font-semibold flex items-center gap-1">
+                        <span className="text-[10px] text-[#1769F5] font-semibold flex items-center gap-1 whitespace-nowrap">
                           <Wifi className="w-3 h-3" />
                           <span>Wi-Fi AC</span>
                         </span>
                       </div>
 
                       <div className="text-right">
-                        <div className="text-lg sm:text-xl font-bold text-[#101D45]">{bus.arrivalTime}</div>
+                        <div className="text-lg sm:text-xl font-bold text-[#101D45] whitespace-nowrap">{bus.arrivalTime}</div>
                         <div className="text-xs text-[#57647E] font-semibold mt-0.5">{bus.to}</div>
                         <div className="text-[10px] text-[#8F9BB3] truncate max-w-[120px]">{bus.arrivalStation}</div>
                       </div>

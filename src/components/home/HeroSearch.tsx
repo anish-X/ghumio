@@ -129,7 +129,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({ onSearch }) => {
         <div className="bg-white rounded-3xl shadow-card border border-[#E8EAF0] overflow-hidden transition-all duration-300">
           
           {/* Category Tabs Bar */}
-          <div className="flex border-b border-[#E8EAF0] bg-[#F7F8FA] overflow-x-auto no-scrollbar">
+          <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-[#E8EAF0] bg-[#F7F8FA]">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -137,14 +137,14 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({ onSearch }) => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-3 px-6 py-4 text-sm font-bold border-b-2 whitespace-nowrap transition-all ${
+                  className={`flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-5 py-3.5 sm:py-4 text-xs sm:text-sm font-bold border-b-2 transition-all min-w-0 ${
                     isActive
                       ? 'border-[#F45B18] text-[#101D45] bg-white shadow-xs'
                       : 'border-transparent text-[#57647E] hover:text-[#101D45] hover:bg-slate-100/60'
                   }`}
                 >
                   <span 
-                    className="p-1.5 rounded-xl transition-colors"
+                    className="p-1.5 rounded-xl transition-colors shrink-0"
                     style={{
                       backgroundColor: isActive ? tab.color : '#E8EAF0',
                       color: isActive ? '#FFFFFF' : '#57647E'
@@ -152,9 +152,9 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({ onSearch }) => {
                   >
                     {tab.icon}
                   </span>
-                  <div className="text-left">
-                    <div className="leading-tight">{tab.label}</div>
-                    <div className="text-[10px] font-normal text-[#8F9BB3]">{tab.subtitle}</div>
+                  <div className="text-left min-w-0">
+                    <div className="leading-tight truncate">{tab.label}</div>
+                    <div className="text-[10px] font-normal text-[#8F9BB3] truncate">{tab.subtitle}</div>
                   </div>
                 </button>
               );

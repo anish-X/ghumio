@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Toaster } from 'sonner';
 import { AppView, ServiceCategory, TourItem, HotelItem, BusItem, ActivityItem, BookingRecord, HotelRoom } from './types';
 import { TOURS_DATA, HOTELS_DATA, BUSES_DATA, ACTIVITIES_DATA, INITIAL_BOOKINGS } from './data/mockData';
@@ -37,6 +37,17 @@ import { AdminDashboardPage } from './components/admin/AdminDashboardPage';
 export function App() {
   const [currentView, setCurrentView] = useState<AppView>({ type: 'home' });
   const [bookings, setBookings] = useState<BookingRecord[]>(INITIAL_BOOKINGS);
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 1023px)').matches : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
+    setIsMobileViewport(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   // Active bookings count for badge
   const activeBookingsCount = bookings.filter((b) => b.status === 'confirmed' || b.status === 'pending').length;
@@ -148,7 +159,12 @@ export function App() {
   return (
     <WishlistProvider>
     <div className="min-h-screen flex flex-col bg-[#FFFCF7] text-[#101D45] selection:bg-[#F45B18]/15 selection:text-[#F45B18]">
-      <Toaster position="top-right" richColors />
+      <Toaster
+        position={isMobileViewport ? 'bottom-center' : 'top-right'}
+        offset={{ top: 92 }}
+        mobileOffset={{ bottom: 'calc(5.5rem + env(safe-area-inset-bottom))', left: 16, right: 16 }}
+        richColors
+      />
 
       {!isDedicatedPortal && (
         <Header 

@@ -45,19 +45,19 @@ export const EscapeMoodSection: React.FC<EscapeMoodSectionProps> = ({ onSelectEs
   };
 
   return (
-    <section className="py-16 sm:py-24 bg-[#FFFCF7] border-b border-[#E8EAF0]">
+    <section className="py-16 sm:py-24 bg-surface-warm border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1769F5] mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#F45B18]" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-blue mb-2">
+            <Sparkles className="w-3.5 h-3.5 text-brand-orange" />
             Travel by Mood
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#101D45] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-ink-primary tracking-tight">
             Find Your Kind of Escape
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#57647E] leading-relaxed">
+          <p className="mt-2 text-sm sm:text-base text-ink-secondary leading-relaxed">
             Choose a rhythm that matches your travel state of mind—from wildlife safaris to high mountain quietude.
           </p>
         </div>
@@ -70,7 +70,7 @@ export const EscapeMoodSection: React.FC<EscapeMoodSectionProps> = ({ onSelectEs
               <div
                 key={escape.id}
                 onClick={() => onSelectEscape(escape.category, escape.query)}
-                className="group relative bg-white hover:bg-white p-7 rounded-3xl border border-[#E8EAF0] hover:border-[#1769F5]/40 shadow-xs hover:shadow-card card-hover-lift transition-all duration-200 cursor-pointer flex flex-col justify-between"
+                className="group relative bg-white hover:bg-white p-7 rounded-3xl border border-line hover:border-brand-blue/40 shadow-xs hover:shadow-card card-hover-lift transition-all duration-200 cursor-pointer flex flex-col justify-between"
               >
                 <div>
                   {/* Header with Icon & Subtitle */}
@@ -81,36 +81,36 @@ export const EscapeMoodSection: React.FC<EscapeMoodSectionProps> = ({ onSelectEs
                     >
                       {getIcon(escape.iconName, config.accent)}
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8F9BB3]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
                       {escape.subtitle}
                     </span>
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl font-bold text-[#101D45] group-hover:text-[#1769F5] transition-colors mb-2">
+                  <h3 className="text-xl font-bold text-ink-primary group-hover:text-brand-blue transition-colors mb-2">
                     {escape.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-xs sm:text-sm text-[#57647E] leading-relaxed mb-6 font-normal">
+                  <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed mb-6 font-normal">
                     {escape.description}
                   </p>
                 </div>
 
                 {/* Destinations & Action Footer */}
-                <div className="pt-4 border-t border-[#E8EAF0]">
+                <div className="pt-4 border-t border-line">
                   <div className="flex items-center justify-between">
                     <div className="flex flex-wrap gap-1.5">
                       {escape.destinations.map((dest) => (
                         <span
                           key={dest}
-                          className="px-2.5 py-1 rounded-full bg-[#F7F8FA] text-[#101D45] text-[11px] font-semibold border border-[#E8EAF0]"
+                          className="px-2.5 py-1 rounded-full bg-surface-secondary text-ink-primary text-[11px] font-semibold border border-line"
                         >
                           {dest}
                         </span>
                       ))}
                     </div>
-                    <div className="w-8 h-8 rounded-full bg-[#F7F8FA] group-hover:bg-[#101D45] group-hover:text-white flex items-center justify-center transition-all text-[#101D45] shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-surface-secondary group-hover:bg-brand-navy group-hover:text-white flex items-center justify-center transition-all text-ink-primary shrink-0">
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </div>
                   </div>

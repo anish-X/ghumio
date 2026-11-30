@@ -33,20 +33,20 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#FFFCF7] text-[#101D45] flex items-center justify-center px-4 py-12">
-          <div className="max-w-md w-full bg-white rounded-2xl border border-[#E8EAF0] p-8 text-center shadow-sm">
-            <div className="w-12 h-12 rounded-xl bg-[#FEF2F2] text-[#DC2626] flex items-center justify-center mx-auto mb-4">
+        <div className="min-h-screen bg-surface-warm text-ink-primary flex items-center justify-center px-4 py-12">
+          <div className="max-w-md w-full bg-white rounded-2xl border border-line p-8 text-center shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-feedback-error-subtle text-feedback-error-text flex items-center justify-center mx-auto mb-4">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h1 className="text-xl font-bold text-[#101D45]">
+            <h1 className="text-xl font-bold text-ink-primary">
               Something went wrong
             </h1>
-            <p className="text-sm text-[#657084] mt-2 leading-relaxed">
+            <p className="text-sm text-ink-secondary mt-2 leading-relaxed">
               We hit an unexpected issue while rendering this page. You can try
               reloading or return to the Ghumio home page.
             </p>
             {import.meta.env.DEV && this.state.errorMessage && (
-              <pre className="mt-4 p-3 rounded-xl bg-[#F7F8FA] border border-[#E8EAF0] text-left text-xs text-[#DC2626] overflow-x-auto">
+              <pre className="mt-4 p-3 rounded-xl bg-surface-secondary border border-line text-left text-xs text-feedback-error-text overflow-x-auto">
                 {this.state.errorMessage}
               </pre>
             )}
@@ -54,7 +54,7 @@ export class ErrorBoundary extends React.Component<
               <button
                 type="button"
                 onClick={this.handleReset}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#D7DBE5] text-sm font-semibold text-[#101D45] hover:bg-[#F7F8FA] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-line-strong text-sm font-semibold text-ink-primary hover:bg-surface-secondary transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 Try Again
@@ -62,7 +62,7 @@ export class ErrorBoundary extends React.Component<
               <a
                 href="/"
                 onClick={this.handleReset}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F45B18] hover:bg-[#DF4810] text-white text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-semibold transition-colors"
               >
                 <Home className="w-4 h-4" />
                 Go Home

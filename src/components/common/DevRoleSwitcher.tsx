@@ -24,7 +24,7 @@ export const DevRoleSwitcher: React.FC = () => {
 
   return (
     <div
-      className="fixed bottom-4 left-4 z-50 flex items-center gap-1 rounded-full bg-[#101D45]/95 text-white px-2.5 py-1.5 shadow-lg border border-white/15 backdrop-blur-sm text-xs"
+      className="fixed bottom-4 left-4 z-50 flex items-center gap-1 rounded-full bg-brand-navy/95 text-white px-2.5 py-1.5 shadow-lg border border-white/15 backdrop-blur-sm text-xs"
       role="region"
       aria-label="Developer role switcher"
     >
@@ -40,7 +40,7 @@ export const DevRoleSwitcher: React.FC = () => {
             onClick={() => handleSelectRole(item)}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold transition-colors ${
               active
-                ? 'bg-[#F45B18] text-white'
+                ? 'bg-brand-primary text-white'
                 : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >

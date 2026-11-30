@@ -16,13 +16,13 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#101D45] text-white pt-16 pb-12 border-t border-[#1A2A5E]">
+    <footer className="bg-brand-navy text-white pt-16 pb-12 border-t border-brand-navy-light">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Newsletter / Travel Dispatch Bar */}
-        <div className="pb-12 mb-12 border-b border-[#1A2A5E] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="pb-12 mb-12 border-b border-brand-navy-light grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#FFB91F] block mb-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-brand-yellow block mb-2">
               The Himalayan Dispatch
             </span>
             <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
@@ -35,8 +35,8 @@ export const Footer: React.FC = () => {
 
           <div className="lg:col-span-5">
             {subscribed ? (
-              <div className="flex items-center gap-2.5 p-4 rounded-2xl bg-white/10 border border-[#08C5C9]/40 text-[#08C5C9] text-xs font-semibold">
-                <Check className="w-4 h-4 text-[#FFB91F]" />
+              <div className="flex items-center gap-2.5 p-4 rounded-2xl bg-white/10 border border-brand-cyan/40 text-brand-cyan text-xs font-semibold">
+                <Check className="w-4 h-4 text-brand-yellow" />
                 <span>You are subscribed to the Dispatch. Welcome to Ghumio.</span>
               </div>
             ) : (
@@ -47,11 +47,11 @@ export const Footer: React.FC = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your personal email..."
                   required
-                  className="flex-1 px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs focus:outline-none focus:border-[#F45B18] transition-colors"
+                  className="flex-1 px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs focus:outline-none focus:border-brand-orange transition-colors"
                 />
                 <button
                   type="submit"
-                  className="px-5 py-3 rounded-2xl bg-[#F45B18] hover:bg-[#DF4810] text-white font-bold text-xs tracking-wide flex items-center gap-1.5 shrink-0 shadow-sm transition-all"
+                  className="px-5 py-3 rounded-2xl bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-xs tracking-wide flex items-center gap-1.5 shrink-0 shadow-sm transition-all"
                 >
                   <span>Subscribe</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -62,7 +62,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Main Footer Links */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#1A2A5E]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-brand-navy-light">
           
           {/* Brand Manifesto */}
           <div className="md:col-span-5 space-y-4">
@@ -71,21 +71,21 @@ export const Footer: React.FC = () => {
                 <img src="/assets/ghumio.jpg" alt="Ghumio" className="w-full h-full object-cover" />
               </div>
               <span className="text-2xl font-black tracking-tight text-white">
-                Ghum<span className="text-white">i</span><span className="text-[#F45B18]">o</span>
+                Ghum<span className="text-white">i</span><span className="text-brand-orange">o</span>
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm font-normal">
               Nepal's dedicated digital travel marketplace. Bridging travelers with authentic Himalayan adventures, lakeside serenity, tourist buses, and mountain boutique stays.
             </p>
             <div className="pt-2 text-xs text-slate-400 flex items-center gap-2">
-              <MapPin className="w-3.5 h-3.5 text-[#F45B18]" />
+              <MapPin className="w-3.5 h-3.5 text-brand-orange" />
               <span>Thamel Marg, Kathmandu • Lakeside, Pokhara</span>
             </div>
           </div>
 
           {/* Curated Paths */}
           <div className="md:col-span-3">
-            <h5 className="text-xs font-bold uppercase tracking-wider text-[#FFB91F] mb-4">
+            <h5 className="text-xs font-bold uppercase tracking-wider text-brand-yellow mb-4">
               Curated Treks & Tours
             </h5>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
@@ -134,7 +134,7 @@ export const Footer: React.FC = () => {
 
           {/* Stays & Transits */}
           <div className="md:col-span-2">
-            <h5 className="text-xs font-bold uppercase tracking-wider text-[#08C5C9] mb-4">
+            <h5 className="text-xs font-bold uppercase tracking-wider text-brand-cyan mb-4">
               Stays & Transits
             </h5>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
@@ -175,7 +175,7 @@ export const Footer: React.FC = () => {
 
           {/* Traveler Account */}
           <div className="md:col-span-2">
-            <h5 className="text-xs font-bold uppercase tracking-wider text-[#1769F5] mb-4">
+            <h5 className="text-xs font-bold uppercase tracking-wider text-brand-blue mb-4">
               Traveler Hub
             </h5>
             <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
@@ -221,7 +221,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-3">
             <span>© 2026 Ghumio Technologies Nepal. All rights reserved.</span>
             <span>•</span>
-            <span className="text-[#FFB91F]">Frontend UI/UX Prototype</span>
+            <span className="text-brand-yellow">Frontend UI/UX Prototype</span>
           </div>
 
           <div className="flex items-center gap-6 text-[11px]">

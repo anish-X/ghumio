@@ -5,49 +5,82 @@
 :root {
   /* Brand Palette (derived from Ghumio logo) */
   --brand-orange: #f45b18;
+  --brand-orange-rgb: 244 91 24;
   --brand-orange-hover: #df4810;
+  --brand-orange-hover-rgb: 223 72 16;
   --brand-orange-subtle: #fff2eb;
+  --brand-orange-subtle-rgb: 255 242 235;
 
   /* Accessible primary action fill for white text (4.55:1 AA normal) */
   --brand-primary: #d64106;
+  --brand-primary-rgb: 214 65 6;
   --brand-primary-hover: #b83503;
+  --brand-primary-hover-rgb: 184 53 3;
 
   --brand-yellow: #ffb91f;
+  --brand-yellow-rgb: 255 185 31;
   --brand-yellow-subtle: #fff9eb;
+  --brand-yellow-subtle-rgb: 255 249 235;
   --brand-cyan: #08c5c9;
+  --brand-cyan-rgb: 8 197 201;
   --brand-cyan-text: #0b7d80;
+  --brand-cyan-text-rgb: 11 125 128;
   --brand-cyan-subtle: #e6fafb;
+  --brand-cyan-subtle-rgb: 230 250 251;
   --brand-blue: #1769f5;
+  --brand-blue-rgb: 23 105 245;
   --brand-blue-hover: #0e56d1;
+  --brand-blue-hover-rgb: 14 86 209;
   --brand-blue-subtle: #eef4fe;
+  --brand-blue-subtle-rgb: 238 244 254;
   --brand-navy: #101d45;
+  --brand-navy-rgb: 16 29 69;
   --brand-navy-light: #1a2a5e;
+  --brand-navy-light-rgb: 26 42 94;
   --brand-navy-muted: #324068;
+  --brand-navy-muted-rgb: 50 64 104;
 
   /* Surfaces & Backgrounds */
   --bg-warm: #fffcf7;
+  --bg-warm-rgb: 255 252 247;
   --surface: #ffffff;
+  --surface-rgb: 255 255 255;
   --surface-secondary: #f7f8fa;
+  --surface-secondary-rgb: 247 248 250;
   --surface-subtle: #f1f4f9;
+  --surface-subtle-rgb: 241 244 249;
 
   /* Typography (all >= 4.97:1 on light surfaces) */
   --text-primary: #101d45;
+  --text-primary-rgb: 16 29 69;
   --text-secondary: #57647e;
+  --text-secondary-rgb: 87 100 126;
   --text-muted: #616c82;
+  --text-muted-rgb: 97 108 130;
 
   /* Borders */
   --border: #e8eaf0;
+  --border-rgb: 232 234 240;
   --border-strong: #d7dbe5;
+  --border-strong-rgb: 215 219 229;
 
   /* Feedback */
   --success: #15803d;
+  --success-rgb: 21 128 61;
   --success-subtle: #e8f8ee;
+  --success-subtle-rgb: 232 248 238;
   --warning: #966010;
+  --warning-rgb: 150 96 16;
   --warning-subtle: #fff9eb;
+  --warning-subtle-rgb: 255 249 235;
   --error: #dc2626;
+  --error-rgb: 220 38 38;
   --error-text: #b91c1c;
+  --error-text-rgb: 185 28 28;
   --error-subtle: #fee2e2;
+  --error-subtle-rgb: 254 226 226;
   --info: #1769f5;
+  --info-rgb: 23 105 245;
 
   /* Radius */
   --radius-sm: 0.5rem;

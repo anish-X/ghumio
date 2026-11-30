@@ -45,38 +45,38 @@ export const MyTripsPage: React.FC = () => {
   const getStatusBadge = (status: BookingRecord['status']) => {
     switch (status) {
       case 'confirmed':
-        return <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#E8F8EE] text-[#15803D]">● Confirmed</span>;
+        return <span className="px-3 py-1 rounded-full text-xs font-bold bg-feedback-success-subtle text-feedback-success">● Confirmed</span>;
       case 'pending':
-        return <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#FFF9EB] text-[#B7791F]">⏳ Awaiting Confirmation</span>;
+        return <span className="px-3 py-1 rounded-full text-xs font-bold bg-feedback-warning-subtle text-feedback-warning">⏳ Awaiting Confirmation</span>;
       case 'completed':
-        return <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#EEF4FE] text-[#1769F5]">✓ Completed Trip</span>;
+        return <span className="px-3 py-1 rounded-full text-xs font-bold bg-brand-blue-subtle text-brand-blue">✓ Completed Trip</span>;
       case 'cancelled':
-        return <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#FEE2E2] text-[#DC2626]">✕ Cancelled</span>;
+        return <span className="px-3 py-1 rounded-full text-xs font-bold bg-feedback-error-subtle text-feedback-error-text">✕ Cancelled</span>;
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFCF7] py-8 sm:py-12">
+    <div className="min-h-screen bg-surface-warm py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-[#E8EAF0] gap-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-line gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1769F5] mb-1">
-              <Luggage className="w-3.5 h-3.5 text-[#F45B18]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-blue mb-1">
+              <Luggage className="w-3.5 h-3.5 text-brand-orange" />
               <span>Customer Trips Hub</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#101D45] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-ink-primary tracking-tight">
               My Trips & Reservations
             </h1>
-            <p className="text-xs sm:text-sm text-[#57647E] mt-1">
+            <p className="text-xs sm:text-sm text-ink-secondary mt-1">
               Manage your upcoming Himalayan treks, tourist bus vouchers, and lakeside hotel bookings.
             </p>
           </div>
 
           <Link
             to="/"
-            className="px-4 py-2.5 rounded-2xl bg-[#F45B18] text-white font-bold text-xs sm:text-sm hover:bg-[#DF4810] transition-colors self-start md:self-auto"
+            className="px-4 py-2.5 rounded-2xl bg-brand-primary text-white font-bold text-xs sm:text-sm hover:bg-brand-primary-hover transition-colors self-start md:self-auto"
           >
             + Book Another Trip
           </Link>
@@ -97,8 +97,8 @@ export const MyTripsPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all whitespace-nowrap ${
                   active
-                    ? 'bg-[#101D45] text-white shadow-sm'
-                    : 'bg-white text-[#57647E] border border-[#E8EAF0] hover:bg-[#F7F8FA]'
+                    ? 'bg-brand-navy text-white shadow-sm'
+                    : 'bg-white text-ink-secondary border border-line hover:bg-surface-secondary'
                 }`}
               >
                 {tab.label}
@@ -110,17 +110,17 @@ export const MyTripsPage: React.FC = () => {
         {/* Trips List */}
         <div className="mt-6 space-y-4">
           {filteredBookings.length === 0 ? (
-            <div className="bg-white rounded-3xl p-12 text-center border border-[#E8EAF0] shadow-sm">
-              <div className="w-16 h-16 rounded-full bg-[#F7F8FA] text-[#8F9BB3] mx-auto flex items-center justify-center mb-4">
+            <div className="bg-white rounded-3xl p-12 text-center border border-line shadow-sm">
+              <div className="w-16 h-16 rounded-full bg-surface-secondary text-ink-muted mx-auto flex items-center justify-center mb-4">
                 <Luggage className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-bold text-[#101D45]">No trips found in this view</h3>
-              <p className="text-xs text-[#57647E] mt-1 max-w-sm mx-auto">
+              <h3 className="text-lg font-bold text-ink-primary">No trips found in this view</h3>
+              <p className="text-xs text-ink-secondary mt-1 max-w-sm mx-auto">
                 Discover Nepal's top destinations or book a tourist VIP sofa bus to get your journey underway.
               </p>
               <Link
                 to="/"
-                className="inline-block mt-5 px-5 py-2.5 rounded-xl bg-[#101D45] text-white font-bold text-xs hover:bg-[#F45B18]"
+                className="inline-block mt-5 px-5 py-2.5 rounded-xl bg-brand-navy text-white font-bold text-xs hover:bg-brand-primary"
               >
                 Explore Destinations
               </Link>
@@ -129,7 +129,7 @@ export const MyTripsPage: React.FC = () => {
             filteredBookings.map((b) => (
               <div
                 key={b.id}
-                className="bg-white rounded-3xl p-5 sm:p-7 border border-[#E8EAF0] shadow-sm hover:shadow-card transition-all"
+                className="bg-white rounded-3xl p-5 sm:p-7 border border-line shadow-sm hover:shadow-card transition-all"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                   
@@ -138,48 +138,48 @@ export const MyTripsPage: React.FC = () => {
                     <img
                       src={b.itemImage}
                       alt={b.itemTitle}
-                      className="w-20 sm:w-24 h-20 sm:h-24 rounded-2xl object-cover border border-[#E8EAF0] shrink-0"
+                      className="w-20 sm:w-24 h-20 sm:h-24 rounded-2xl object-cover border border-line shrink-0"
                     />
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EEF4FE] text-[#1769F5]">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-blue-subtle text-brand-blue">
                           {b.serviceType}
                         </span>
-                        <span className="text-xs font-mono font-semibold text-[#8F9BB3]">
+                        <span className="text-xs font-mono font-semibold text-ink-muted">
                           {b.bookingCode}
                         </span>
                       </div>
 
-                      <h3 className="font-bold text-base sm:text-lg text-[#101D45] line-clamp-1">
+                      <h3 className="font-bold text-base sm:text-lg text-ink-primary line-clamp-1">
                         {b.itemTitle}
                       </h3>
 
-                      <div className="text-xs text-[#57647E] mt-1 flex items-center gap-1 font-medium">
-                        <MapPin className="w-3.5 h-3.5 text-[#F45B18]" />
+                      <div className="text-xs text-ink-secondary mt-1 flex items-center gap-1 font-medium">
+                        <MapPin className="w-3.5 h-3.5 text-brand-orange" />
                         <span>{b.destination}</span>
                       </div>
 
-                      <div className="text-xs text-[#8F9BB3] mt-0.5">
+                      <div className="text-xs text-ink-muted mt-0.5">
                         {b.quantityText}
                       </div>
                     </div>
                   </div>
 
                   {/* Middle: Dates & Status */}
-                  <div className="lg:col-span-4 border-y lg:border-y-0 lg:border-x border-[#E8EAF0] py-4 lg:py-0 lg:px-6">
+                  <div className="lg:col-span-4 border-y lg:border-y-0 lg:border-x border-line py-4 lg:py-0 lg:px-6">
                     <div className="flex items-center justify-between text-xs mb-3">
-                      <span className="text-[#8F9BB3] font-medium">Booking Status:</span>
+                      <span className="text-ink-muted font-medium">Booking Status:</span>
                       {getStatusBadge(b.status)}
                     </div>
 
                     <div className="space-y-1 text-xs">
-                      <div className="flex items-center gap-1.5 text-[#101D45] font-semibold">
-                        <Calendar className="w-3.5 h-3.5 text-[#1769F5]" />
+                      <div className="flex items-center gap-1.5 text-ink-primary font-semibold">
+                        <Calendar className="w-3.5 h-3.5 text-brand-blue" />
                         <span>Departure / Check-in: <strong>{b.travelDate}</strong></span>
                       </div>
                       {b.returnDate && (
-                        <div className="flex items-center gap-1.5 text-[#57647E]">
-                          <Clock className="w-3.5 h-3.5 text-[#8F9BB3]" />
+                        <div className="flex items-center gap-1.5 text-ink-secondary">
+                          <Clock className="w-3.5 h-3.5 text-ink-muted" />
                           <span>Return / Check-out: {b.returnDate}</span>
                         </div>
                       )}
@@ -189,11 +189,11 @@ export const MyTripsPage: React.FC = () => {
                   {/* Right: Pricing & Voucher Actions */}
                   <div className="lg:col-span-3 flex lg:flex-col items-center lg:items-end justify-between gap-3">
                     <div className="text-left lg:text-right">
-                      <div className="text-[11px] text-[#8F9BB3]">Total Fare Paid</div>
-                      <div className="text-xl font-black text-[#101D45]">
+                      <div className="text-[11px] text-ink-muted">Total Fare Paid</div>
+                      <div className="text-xl font-black text-ink-primary">
                         {formatNPR(b.pricing.totalAmountNPR)}
                       </div>
-                      <div className="text-[10px] text-[#15803D] font-semibold capitalize">
+                      <div className="text-[10px] text-feedback-success font-semibold capitalize">
                         {b.paymentMethod} • Authorized
                       </div>
                     </div>
@@ -201,7 +201,7 @@ export const MyTripsPage: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => setSelectedBookingForModal(b)}
-                        className="px-3.5 py-2 rounded-xl bg-[#F7F8FA] border border-[#E8EAF0] text-xs font-bold text-[#101D45] hover:bg-[#101D45] hover:text-white transition-colors flex items-center gap-1.5"
+                        className="px-3.5 py-2 rounded-xl bg-surface-secondary border border-line text-xs font-bold text-ink-primary hover:bg-brand-navy hover:text-white transition-colors flex items-center gap-1.5"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>View Voucher</span>
@@ -210,7 +210,7 @@ export const MyTripsPage: React.FC = () => {
                       {b.status === 'confirmed' && (
                         <button
                           onClick={() => setCancelModalBooking(b)}
-                          className="px-3 py-2 rounded-xl text-xs font-bold text-[#DC2626] hover:bg-[#FEE2E2]/50 transition-colors"
+                          className="px-3 py-2 rounded-xl text-xs font-bold text-feedback-error-text hover:bg-feedback-error-subtle/50 transition-colors"
                         >
                           Cancel
                         </button>

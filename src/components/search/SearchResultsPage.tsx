@@ -6,19 +6,25 @@ import {
   Sparkles, 
   Filter, 
   X, 
-  ChevronDown, 
   Star, 
   MapPin, 
   Clock, 
-  ShieldCheck, 
-  ArrowUpDown,
   RotateCcw,
   SlidersHorizontal,
   Armchair
 } from 'lucide-react';
-import { ServiceCategory, AppView, TourItem, HotelItem, BusItem, ActivityItem } from '../../types';
+import { ServiceCategory, AppView } from '../../types';
 import { TOURS_DATA, HOTELS_DATA, BUSES_DATA, ACTIVITIES_DATA } from '../../data/mockData';
 import { formatNPR } from '../../lib/utils';
+import {
+  DEFAULT_MAX_PRICE,
+  SortOption,
+  filterAndSortActivities,
+  filterAndSortBuses,
+  filterAndSortHotels,
+  filterAndSortTours,
+} from '../../domain/filters';
+import { FilterPanel } from './FilterPanel';
 
 interface SearchResultsPageProps {
   initialCategory: ServiceCategory;
@@ -37,10 +43,10 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedDestination, setSelectedDestination] = useState(initialDestination);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
-  const [sortBy, setSortBy] = useState<'recommended' | 'price-asc' | 'price-desc' | 'rating-desc'>('recommended');
+  const [sortBy, setSortBy] = useState<SortOption>('recommended');
 
   // Filter States
-  const [maxPrice, setMaxPrice] = useState<number>(150000);
+  const [maxPrice, setMaxPrice] = useState<number>(DEFAULT_MAX_PRICE);
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [selectedPropertyType, setSelectedPropertyType] = useState<string>('All');
   const [selectedBusType, setSelectedBusType] = useState<string>('All');
@@ -52,7 +58,7 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
     setActiveCategory(initialCategory);
     setSearchQuery(initialQuery);
     setSelectedDestination(initialDestination);
-    setMaxPrice(150000);
+    setMaxPrice(DEFAULT_MAX_PRICE);
     setSelectedDifficulty('All');
     setSelectedPropertyType('All');
     setSelectedBusType('All');
@@ -62,7 +68,7 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
 
   // Reset Filters
   const handleResetFilters = () => {
-    setMaxPrice(150000);
+    setMaxPrice(DEFAULT_MAX_PRICE);
     setSelectedDifficulty('All');
     setSelectedPropertyType('All');
     setSelectedBusType('All');
@@ -72,90 +78,40 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
     setSelectedDestination('');
   };
 
-  // Filter and Sort Tours
-  const filteredTours = useMemo(() => {
-    return TOURS_DATA.filter((tour) => {
-      const matchDest = !selectedDestination || selectedDestination === 'All Nepal' || 
-        tour.destination.toLowerCase().includes(selectedDestination.toLowerCase()) ||
-        tour.region.toLowerCase().includes(selectedDestination.toLowerCase());
-      const matchQuery = !searchQuery || 
-        tour.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        tour.destination.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchPrice = tour.priceNPR <= maxPrice;
-      const matchDiff = selectedDifficulty === 'All' || tour.difficulty === selectedDifficulty;
-      const matchRating = tour.rating >= minRating;
-      return matchDest && matchQuery && matchPrice && matchDiff && matchRating;
-    }).sort((a, b) => {
-      if (sortBy === 'price-asc') return a.priceNPR - b.priceNPR;
-      if (sortBy === 'price-desc') return b.priceNPR - a.priceNPR;
-      if (sortBy === 'rating-desc') return b.rating - a.rating;
-      return b.reviewCount - a.reviewCount;
-    });
-  }, [selectedDestination, searchQuery, maxPrice, selectedDifficulty, minRating, sortBy]);
+  const filterState = useMemo(
+    () => ({
+      category: activeCategory,
+      query: searchQuery,
+      destination: selectedDestination,
+      maxPrice,
+      difficulty: selectedDifficulty,
+      propertyType: selectedPropertyType,
+      busType: selectedBusType,
+      activityCategory: selectedActivityCategory,
+      minRating,
+      sortBy,
+    }),
+    [
+      activeCategory,
+      searchQuery,
+      selectedDestination,
+      maxPrice,
+      selectedDifficulty,
+      selectedPropertyType,
+      selectedBusType,
+      selectedActivityCategory,
+      minRating,
+      sortBy,
+    ]
+  );
 
-  // Filter and Sort Hotels
-  const filteredHotels = useMemo(() => {
-    return HOTELS_DATA.filter((hotel) => {
-      const matchDest = !selectedDestination || selectedDestination === 'All Nepal' || 
-        hotel.destination.toLowerCase().includes(selectedDestination.toLowerCase()) ||
-        hotel.location.toLowerCase().includes(selectedDestination.toLowerCase());
-      const matchQuery = !searchQuery || 
-        hotel.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        hotel.destination.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchPrice = hotel.startingPriceNPR <= maxPrice;
-      const matchType = selectedPropertyType === 'All' || hotel.propertyType === selectedPropertyType;
-      const matchRating = hotel.rating >= minRating;
-      return matchDest && matchQuery && matchPrice && matchType && matchRating;
-    }).sort((a, b) => {
-      if (sortBy === 'price-asc') return a.startingPriceNPR - b.startingPriceNPR;
-      if (sortBy === 'price-desc') return b.startingPriceNPR - a.startingPriceNPR;
-      if (sortBy === 'rating-desc') return b.rating - a.rating;
-      return b.reviewCount - a.reviewCount;
-    });
-  }, [selectedDestination, searchQuery, maxPrice, selectedPropertyType, minRating, sortBy]);
-
-  // Filter and Sort Buses
-  const filteredBuses = useMemo(() => {
-    return BUSES_DATA.filter((bus) => {
-      const matchDest = !selectedDestination || selectedDestination === 'All Nepal' || 
-        bus.to.toLowerCase().includes(selectedDestination.toLowerCase()) ||
-        bus.from.toLowerCase().includes(selectedDestination.toLowerCase());
-      const matchQuery = !searchQuery || 
-        bus.operator.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        bus.from.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        bus.to.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchPrice = bus.priceNPR <= maxPrice;
-      const matchType = selectedBusType === 'All' || bus.busType.includes(selectedBusType);
-      const matchRating = bus.rating >= minRating;
-      return matchDest && matchQuery && matchPrice && matchType && matchRating;
-    }).sort((a, b) => {
-      if (sortBy === 'price-asc') return a.priceNPR - b.priceNPR;
-      if (sortBy === 'price-desc') return b.priceNPR - a.priceNPR;
-      if (sortBy === 'rating-desc') return b.rating - a.rating;
-      return b.reviewCount - a.reviewCount;
-    });
-  }, [selectedDestination, searchQuery, maxPrice, selectedBusType, minRating, sortBy]);
-
-  // Filter and Sort Activities
-  const filteredActivities = useMemo(() => {
-    return ACTIVITIES_DATA.filter((act) => {
-      const matchDest = !selectedDestination || selectedDestination === 'All Nepal' || 
-        act.destination.toLowerCase().includes(selectedDestination.toLowerCase()) ||
-        act.location.toLowerCase().includes(selectedDestination.toLowerCase());
-      const matchQuery = !searchQuery || 
-        act.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        act.destination.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchPrice = act.priceNPR <= maxPrice;
-      const matchCat = selectedActivityCategory === 'All' || act.category === selectedActivityCategory;
-      const matchRating = act.rating >= minRating;
-      return matchDest && matchQuery && matchPrice && matchCat && matchRating;
-    }).sort((a, b) => {
-      if (sortBy === 'price-asc') return a.priceNPR - b.priceNPR;
-      if (sortBy === 'price-desc') return b.priceNPR - a.priceNPR;
-      if (sortBy === 'rating-desc') return b.rating - a.rating;
-      return b.reviewCount - a.reviewCount;
-    });
-  }, [selectedDestination, searchQuery, maxPrice, selectedActivityCategory, minRating, sortBy]);
+  const filteredTours = useMemo(() => filterAndSortTours(TOURS_DATA, filterState), [filterState]);
+  const filteredHotels = useMemo(() => filterAndSortHotels(HOTELS_DATA, filterState), [filterState]);
+  const filteredBuses = useMemo(() => filterAndSortBuses(BUSES_DATA, filterState), [filterState]);
+  const filteredActivities = useMemo(
+    () => filterAndSortActivities(ACTIVITIES_DATA, filterState),
+    [filterState]
+  );
 
   const currentCount = 
     activeCategory === 'tours' ? filteredTours.length :
@@ -265,7 +221,7 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
             <span className="text-xs text-[#8F9BB3] font-medium hidden sm:inline">Sort by:</span>
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
+              onChange={(e) => setSortBy(e.target.value as SortOption)}
               className="px-3.5 py-2 rounded-xl bg-white border border-[#E8EAF0] text-xs font-bold text-[#101D45] focus:outline-none cursor-pointer"
             >
               <option value="recommended">Featured / Most Popular</option>
@@ -291,152 +247,22 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
               </button>
             </div>
 
-            {/* Price Range Slider */}
-            <div>
-              <div className="flex items-center justify-between text-xs font-bold text-[#101D45] mb-2">
-                <span>Maximum Price</span>
-                <span className="text-[#F45B18] font-black">{formatNPR(maxPrice)}</span>
-              </div>
-              <input
-                type="range"
-                min={1000}
-                max={150000}
-                step={1000}
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(Number(e.target.value))}
-                className="w-full accent-[#F45B18] cursor-pointer"
-              />
-              <div className="flex justify-between text-[10px] text-[#8F9BB3] mt-1 font-medium">
-                <span>NPR 1,000</span>
-                <span>NPR 150,000</span>
-              </div>
-            </div>
-
-            {/* Category-Specific Filters */}
-            {activeCategory === 'tours' && (
-              <div className="pt-4 border-t border-[#E8EAF0]">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#8F9BB3] mb-2">
-                  Trek Difficulty
-                </label>
-                <div className="space-y-1.5">
-                  {['All', 'Easy', 'Moderate', 'Challenging', 'Strenuous'].map((diff) => (
-                    <label key={diff} className="flex items-center gap-2 text-xs font-semibold text-[#57647E] cursor-pointer hover:text-[#101D45]">
-                      <input
-                        type="radio"
-                        name="difficulty"
-                        checked={selectedDifficulty === diff}
-                        onChange={() => setSelectedDifficulty(diff)}
-                        className="accent-[#F45B18]"
-                      />
-                      <span>{diff}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {activeCategory === 'hotels' && (
-              <div className="pt-4 border-t border-[#E8EAF0]">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#8F9BB3] mb-2">
-                  Property Type
-                </label>
-                <div className="space-y-1.5">
-                  {['All', 'Resort', 'Heritage Stay', 'Eco Lodge', 'Boutique Hotel'].map((type) => (
-                    <label key={type} className="flex items-center gap-2 text-xs font-semibold text-[#57647E] cursor-pointer hover:text-[#101D45]">
-                      <input
-                        type="radio"
-                        name="propType"
-                        checked={selectedPropertyType === type}
-                        onChange={() => setSelectedPropertyType(type)}
-                        className="accent-[#F45B18]"
-                      />
-                      <span>{type}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {activeCategory === 'bus' && (
-              <div className="pt-4 border-t border-[#E8EAF0]">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#8F9BB3] mb-2">
-                  Coach Class
-                </label>
-                <div className="space-y-1.5">
-                  {['All', 'Sofa', 'Super Deluxe', 'Tourist Express'].map((bType) => (
-                    <label key={bType} className="flex items-center gap-2 text-xs font-semibold text-[#57647E] cursor-pointer hover:text-[#101D45]">
-                      <input
-                        type="radio"
-                        name="busClass"
-                        checked={selectedBusType === bType}
-                        onChange={() => setSelectedBusType(bType)}
-                        className="accent-[#F45B18]"
-                      />
-                      <span>{bType === 'Sofa' ? '2x1 VIP Sofa Seater' : bType}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {activeCategory === 'activities' && (
-              <div className="pt-4 border-t border-[#E8EAF0]">
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#8F9BB3] mb-2">
-                  Activity Genre
-                </label>
-                <div className="space-y-1.5">
-                  {['All', 'Paragliding', 'Bungee & Canyon', 'White Water Rafting', 'Helicopter Tour'].map((genre) => (
-                    <label key={genre} className="flex items-center gap-2 text-xs font-semibold text-[#57647E] cursor-pointer hover:text-[#101D45]">
-                      <input
-                        type="radio"
-                        name="actGenre"
-                        checked={selectedActivityCategory === genre}
-                        onChange={() => setSelectedActivityCategory(genre)}
-                        className="accent-[#F45B18]"
-                      />
-                      <span>{genre}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Minimum Rating Filter */}
-            <div className="pt-4 border-t border-[#E8EAF0]">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#8F9BB3] mb-2">
-                Minimum Guest Rating
-              </label>
-              <div className="space-y-1.5">
-                {[
-                  { label: 'Any Rating', val: 0 },
-                  { label: '4.8★ & above (Superb)', val: 4.8 },
-                  { label: '4.5★ & above (Very Good)', val: 4.5 },
-                ].map((item) => (
-                  <label key={item.val} className="flex items-center gap-2 text-xs font-semibold text-[#57647E] cursor-pointer hover:text-[#101D45]">
-                    <input
-                      type="radio"
-                      name="minRate"
-                      checked={minRating === item.val}
-                      onChange={() => setMinRating(item.val)}
-                      className="accent-[#F45B18]"
-                    />
-                    <span>{item.label}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            {/* Reassurance Banner */}
-            <div className="pt-4 border-t border-[#E8EAF0]">
-              <div className="p-3.5 rounded-2xl bg-[#F7F8FA] border border-[#E8EAF0] text-xs text-[#57647E]">
-                <div className="font-bold text-[#101D45] flex items-center gap-1.5 mb-1">
-                  <ShieldCheck className="w-4 h-4 text-[#15803D]" />
-                  <span>Transparent Rates</span>
-                </div>
-                All prices are fixed in Nepalese Rupees (NPR). No tourist double-pricing markups.
-              </div>
-            </div>
-
+            <FilterPanel
+              activeCategory={activeCategory}
+              maxPrice={maxPrice}
+              onMaxPriceChange={setMaxPrice}
+              selectedDifficulty={selectedDifficulty}
+              onDifficultyChange={setSelectedDifficulty}
+              selectedPropertyType={selectedPropertyType}
+              onPropertyTypeChange={setSelectedPropertyType}
+              selectedBusType={selectedBusType}
+              onBusTypeChange={setSelectedBusType}
+              selectedActivityCategory={selectedActivityCategory}
+              onActivityCategoryChange={setSelectedActivityCategory}
+              minRating={minRating}
+              onMinRatingChange={setMinRating}
+              radioNamePrefix="desktop"
+            />
           </aside>
 
           {/* Results Grid List */}
@@ -671,34 +497,58 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({
 
       {/* Mobile Filters Drawer */}
       {mobileFilterOpen && (
-        <div className="fixed inset-0 z-50 flex bg-black/50 backdrop-blur-sm lg:hidden">
-          <div className="ml-auto w-full max-w-xs bg-white h-full p-6 overflow-y-auto space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-[#E8EAF0]">
-              <h3 className="font-bold text-base text-[#101D45]">Filters</h3>
-              <button onClick={() => setMobileFilterOpen(false)} className="p-2 text-[#57647E]">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-xs font-bold mb-2">
-                <span>Max Price:</span>
-                <span className="text-[#F45B18]">{formatNPR(maxPrice)}</span>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Filter Experiences"
+          className="fixed inset-0 z-50 flex bg-black/50 backdrop-blur-sm lg:hidden"
+        >
+          <div className="ml-auto w-full max-w-xs bg-white h-full p-6 overflow-y-auto space-y-6 flex flex-col justify-between">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[#E8EAF0]">
+                <h3 className="font-bold text-base text-[#101D45]">Filters</h3>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="text-xs text-[#1769F5] font-semibold"
+                  >
+                    Clear all
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMobileFilterOpen(false)}
+                    aria-label="Close Filters"
+                    className="p-2 text-[#57647E]"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
-              <input
-                type="range"
-                min={1000}
-                max={150000}
-                step={1000}
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(Number(e.target.value))}
-                className="w-full accent-[#F45B18]"
+
+              <FilterPanel
+                activeCategory={activeCategory}
+                maxPrice={maxPrice}
+                onMaxPriceChange={setMaxPrice}
+                selectedDifficulty={selectedDifficulty}
+                onDifficultyChange={setSelectedDifficulty}
+                selectedPropertyType={selectedPropertyType}
+                onPropertyTypeChange={setSelectedPropertyType}
+                selectedBusType={selectedBusType}
+                onBusTypeChange={setSelectedBusType}
+                selectedActivityCategory={selectedActivityCategory}
+                onActivityCategoryChange={setSelectedActivityCategory}
+                minRating={minRating}
+                onMinRatingChange={setMinRating}
+                radioNamePrefix="mobile"
+                showReassurance={false}
               />
             </div>
 
             <button
+              type="button"
               onClick={() => setMobileFilterOpen(false)}
-              className="w-full py-3 rounded-2xl bg-[#F45B18] text-white font-bold text-sm shadow-sm"
+              className="w-full py-3 rounded-2xl bg-[#F45B18] text-white font-bold text-sm shadow-sm shrink-0"
             >
               Apply Filters ({currentCount})
             </button>

@@ -48,11 +48,11 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   const [isProcessing, setIsProcessing] = useState(false);
 
   // Calculation based on itemType
-  let title = itemData?.title || itemData?.operator || 'Nepal Travel Service';
-  let image = itemData?.images ? itemData.images[0] : (itemData?.operator ? 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80' : '');
-  let destination = itemData?.destination || itemData?.to || 'Nepal';
-  let travelDate = prefillData.date || prefillData.checkIn || '2026-11-15';
-  let returnDate = prefillData.checkOut || undefined;
+  const title = itemData?.title || itemData?.operator || 'Nepal Travel Service';
+  const image = itemData?.images ? itemData.images[0] : (itemData?.operator ? 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80' : '');
+  const destination = itemData?.destination || itemData?.to || 'Nepal';
+  const travelDate = prefillData.date || prefillData.checkIn || '2026-11-15';
+  const returnDate = prefillData.checkOut || undefined;
 
   let baseAmount = 0;
   let quantityText = '';

@@ -95,28 +95,28 @@ export const SearchResultsPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFCF7] py-8 sm:py-12">
+    <div className="min-h-screen bg-surface-warm py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Breadcrumb & Category Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E8EAF0]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-line">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#8F9BB3] mb-1">
-              <Link to="/" className="hover:text-[#101D45]">Home</Link>
+            <div className="flex items-center gap-2 text-xs font-semibold text-ink-muted mb-1">
+              <Link to="/" className="hover:text-ink-primary">Home</Link>
               <span>/</span>
-              <span className="capitalize text-[#101D45]">{activeCategory}</span>
+              <span className="capitalize text-ink-primary">{activeCategory}</span>
               {parsed.destination && (
                 <>
                   <span>/</span>
-                  <span className="text-[#F45B18]">{parsed.destination}</span>
+                  <span className="text-brand-orange">{parsed.destination}</span>
                 </>
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black text-[#101D45] tracking-tight flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-3xl font-black text-ink-primary tracking-tight flex items-center gap-2.5">
               <span>Explore Nepal</span>
-              <span className="text-[#F45B18] capitalize">{activeCategory}</span>
-              <span className="text-sm font-semibold text-[#8F9BB3] bg-white px-2.5 py-1 rounded-full border border-[#E8EAF0]">
+              <span className="text-brand-orange capitalize">{activeCategory}</span>
+              <span className="text-sm font-semibold text-ink-muted bg-white px-2.5 py-1 rounded-full border border-line">
                 {currentCount} results
               </span>
             </h1>
@@ -138,8 +138,8 @@ export const SearchResultsPage: React.FC = () => {
                   onClick={() => navigate(`/search/${cat.id}`)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold transition-all whitespace-nowrap ${
                     active
-                      ? 'bg-[#101D45] text-white shadow-sm'
-                      : 'bg-white text-[#57647E] border border-[#E8EAF0] hover:bg-[#F7F8FA]'
+                      ? 'bg-brand-navy text-white shadow-sm'
+                      : 'bg-white text-ink-secondary border border-line hover:bg-surface-secondary'
                   }`}
                 >
                   {cat.icon}
@@ -156,9 +156,9 @@ export const SearchResultsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#E8EAF0] text-xs font-bold text-[#101D45]"
+              className="lg:hidden flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-line text-xs font-bold text-ink-primary"
             >
-              <SlidersHorizontal className="w-4 h-4 text-[#F45B18]" />
+              <SlidersHorizontal className="w-4 h-4 text-brand-orange" />
               <span>Filters ({currentCount})</span>
             </button>
 
@@ -166,7 +166,7 @@ export const SearchResultsPage: React.FC = () => {
             <select
               value={parsed.destination}
               onChange={(e) => updateSearchState({ destination: e.target.value })}
-              className="px-3 py-2 rounded-xl bg-white border border-[#E8EAF0] text-xs font-semibold text-[#101D45] focus:outline-none"
+              className="px-3 py-2 rounded-xl bg-white border border-line text-xs font-semibold text-ink-primary focus:outline-none"
             >
               <option value="">All Regions</option>
               <option value="Pokhara">Pokhara</option>
@@ -182,7 +182,7 @@ export const SearchResultsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#DC2626] hover:bg-[#FEE2E2]/40 transition-colors"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-feedback-error-text hover:bg-feedback-error-subtle/40 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset all</span>
@@ -192,11 +192,11 @@ export const SearchResultsPage: React.FC = () => {
 
           {/* Sort Dropdown */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[#8F9BB3] font-medium hidden sm:inline">Sort by:</span>
+            <span className="text-xs text-ink-muted font-medium hidden sm:inline">Sort by:</span>
             <select
               value={parsed.sortBy}
               onChange={(e) => updateSearchState({ sortBy: e.target.value as SortOption })}
-              className="px-3.5 py-2 rounded-xl bg-white border border-[#E8EAF0] text-xs font-bold text-[#101D45] focus:outline-none cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-white border border-line text-xs font-bold text-ink-primary focus:outline-none cursor-pointer"
             >
               <option value="recommended">Featured / Most Popular</option>
               <option value="price-asc">Price: Low to High</option>
@@ -210,13 +210,13 @@ export const SearchResultsPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mt-4">
           
           {/* Desktop Filter Sidebar */}
-          <aside className="hidden lg:block space-y-6 bg-white p-6 rounded-3xl border border-[#E8EAF0] shadow-sm h-fit">
-            <div className="flex items-center justify-between pb-4 border-b border-[#E8EAF0]">
-              <div className="flex items-center gap-2 font-bold text-sm text-[#101D45]">
-                <Filter className="w-4 h-4 text-[#F45B18]" />
+          <aside className="hidden lg:block space-y-6 bg-white p-6 rounded-3xl border border-line shadow-sm h-fit">
+            <div className="flex items-center justify-between pb-4 border-b border-line">
+              <div className="flex items-center gap-2 font-bold text-sm text-ink-primary">
+                <Filter className="w-4 h-4 text-brand-orange" />
                 <span>Filter Experiences</span>
               </div>
-              <button type="button" onClick={handleResetFilters} className="text-xs text-[#1769F5] hover:underline font-semibold">
+              <button type="button" onClick={handleResetFilters} className="text-xs text-brand-blue hover:underline font-semibold">
                 Clear all
               </button>
             </div>
@@ -244,17 +244,17 @@ export const SearchResultsPage: React.FC = () => {
             
             {/* If zero results */}
             {currentCount === 0 && (
-              <div className="p-12 text-center bg-white rounded-3xl border border-[#E8EAF0] shadow-sm">
-                <div className="w-16 h-16 rounded-full bg-[#FFF2EB] text-[#F45B18] mx-auto flex items-center justify-center mb-4">
+              <div className="p-12 text-center bg-white rounded-3xl border border-line shadow-sm">
+                <div className="w-16 h-16 rounded-full bg-brand-orange-subtle text-brand-orange mx-auto flex items-center justify-center mb-4">
                   <Filter className="w-8 h-8" />
                 </div>
-                <h3 className="text-xl font-bold text-[#101D45]">No matches found</h3>
-                <p className="text-sm text-[#57647E] mt-1 max-w-sm mx-auto">
+                <h3 className="text-xl font-bold text-ink-primary">No matches found</h3>
+                <p className="text-sm text-ink-secondary mt-1 max-w-sm mx-auto">
                   Try widening your price range, clearing specific filters, or searching another Himalayan destination.
                 </p>
                 <button
                   onClick={handleResetFilters}
-                  className="mt-6 px-5 py-2.5 rounded-xl bg-[#F45B18] text-white font-bold text-xs shadow-sm hover:bg-[#DF4810]"
+                  className="mt-6 px-5 py-2.5 rounded-xl bg-brand-primary text-white font-bold text-xs shadow-sm hover:bg-brand-primary-hover"
                 >
                   Reset All Filters
                 </button>
@@ -268,51 +268,51 @@ export const SearchResultsPage: React.FC = () => {
                   <div
                     key={tour.id}
                     onClick={() => navigate(`/tours/${tour.id}`)}
-                    className="group bg-white rounded-3xl overflow-hidden border border-[#E8EAF0] shadow-card card-hover-lift cursor-pointer flex flex-col justify-between"
+                    className="group bg-white rounded-3xl overflow-hidden border border-line shadow-card card-hover-lift cursor-pointer flex flex-col justify-between"
                   >
                     <div>
                       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
                         <img src={tour.images[0]} alt={tour.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <div className="absolute top-3 left-3 z-10">
-                          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#101D45] text-white">
+                          <span className="px-3 py-1 rounded-full text-xs font-bold bg-brand-navy text-white">
                             {tour.difficulty}
                           </span>
                         </div>
                         <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-black/50 backdrop-blur-md text-white text-xs font-medium">
-                          <Clock className="w-3.5 h-3.5 text-[#FFB91F]" />
+                          <Clock className="w-3.5 h-3.5 text-brand-yellow" />
                           <span>{tour.duration}</span>
                         </div>
                       </div>
 
                       <div className="p-5">
-                        <div className="flex items-center justify-between text-xs text-[#8F9BB3] mb-2 font-medium">
-                          <span className="flex items-center gap-1 text-[#57647E]">
-                            <MapPin className="w-3.5 h-3.5 text-[#F45B18]" />
+                        <div className="flex items-center justify-between text-xs text-ink-muted mb-2 font-medium">
+                          <span className="flex items-center gap-1 text-ink-secondary">
+                            <MapPin className="w-3.5 h-3.5 text-brand-orange" />
                             {tour.destination}
                           </span>
-                          <span className="flex items-center gap-1 text-[#101D45] font-bold">
-                            <Star className="w-3.5 h-3.5 fill-[#FFB91F] text-[#FFB91F]" />
+                          <span className="flex items-center gap-1 text-ink-primary font-bold">
+                            <Star className="w-3.5 h-3.5 fill-brand-yellow text-brand-yellow" />
                             {tour.rating} ({tour.reviewCount})
                           </span>
                         </div>
 
-                        <h3 className="text-base font-bold text-[#101D45] group-hover:text-[#1769F5] transition-colors line-clamp-2">
+                        <h3 className="text-base font-bold text-ink-primary group-hover:text-brand-blue transition-colors line-clamp-2">
                           {tour.title}
                         </h3>
 
-                        <p className="mt-2 text-xs text-[#57647E] line-clamp-2">
+                        <p className="mt-2 text-xs text-ink-secondary line-clamp-2">
                           {tour.overview}
                         </p>
                       </div>
                     </div>
 
                     <div className="p-5 pt-0">
-                      <div className="pt-3 border-t border-[#E8EAF0] flex items-center justify-between">
+                      <div className="pt-3 border-t border-line flex items-center justify-between">
                         <div>
-                          <div className="text-[11px] text-[#8F9BB3]">From / person</div>
-                          <div className="text-lg font-black text-[#101D45]">{formatNPR(tour.priceNPR)}</div>
+                          <div className="text-[11px] text-ink-muted">From / person</div>
+                          <div className="text-lg font-black text-ink-primary">{formatNPR(tour.priceNPR)}</div>
                         </div>
-                        <button className="px-4 py-2 rounded-xl bg-[#1769F5] text-white font-bold text-xs hover:bg-[#0E56D1]">
+                        <button className="px-4 py-2 rounded-xl bg-brand-blue text-white font-bold text-xs hover:bg-brand-blue-hover">
                           View Itinerary
                         </button>
                       </div>
@@ -329,41 +329,41 @@ export const SearchResultsPage: React.FC = () => {
                   <div
                     key={hotel.id}
                     onClick={() => navigate(`/hotels/${hotel.id}`)}
-                    className="group bg-white rounded-3xl overflow-hidden border border-[#E8EAF0] shadow-card card-hover-lift cursor-pointer flex flex-col justify-between"
+                    className="group bg-white rounded-3xl overflow-hidden border border-line shadow-card card-hover-lift cursor-pointer flex flex-col justify-between"
                   >
                     <div>
                       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
                         <img src={hotel.images[0]} alt={hotel.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <div className="absolute top-3 left-3 z-10">
-                          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#101D45] text-white">
+                          <span className="px-3 py-1 rounded-full text-xs font-bold bg-brand-navy text-white">
                             {hotel.propertyType}
                           </span>
                         </div>
-                        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-[#101D45] text-xs font-bold">
-                          <Star className="w-3.5 h-3.5 fill-[#FFB91F] text-[#FFB91F]" />
+                        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-md text-ink-primary text-xs font-bold">
+                          <Star className="w-3.5 h-3.5 fill-brand-yellow text-brand-yellow" />
                           <span>{hotel.rating}</span>
                         </div>
                       </div>
 
                       <div className="p-5">
-                        <div className="text-xs text-[#57647E] mb-1 font-medium flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-[#F45B18]" />
+                        <div className="text-xs text-ink-secondary mb-1 font-medium flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5 text-brand-orange" />
                           <span>{hotel.location}</span>
                         </div>
-                        <h3 className="text-base font-bold text-[#101D45] group-hover:text-[#1769F5] transition-colors line-clamp-1">
+                        <h3 className="text-base font-bold text-ink-primary group-hover:text-brand-blue transition-colors line-clamp-1">
                           {hotel.title}
                         </h3>
-                        <p className="mt-2 text-xs text-[#57647E] line-clamp-2">{hotel.overview}</p>
+                        <p className="mt-2 text-xs text-ink-secondary line-clamp-2">{hotel.overview}</p>
                       </div>
                     </div>
 
                     <div className="p-5 pt-0">
-                      <div className="pt-3 border-t border-[#E8EAF0] flex items-center justify-between">
+                      <div className="pt-3 border-t border-line flex items-center justify-between">
                         <div>
-                          <div className="text-[11px] text-[#8F9BB3]">From / night</div>
-                          <div className="text-lg font-black text-[#101D45]">{formatNPR(hotel.startingPriceNPR)}</div>
+                          <div className="text-[11px] text-ink-muted">From / night</div>
+                          <div className="text-lg font-black text-ink-primary">{formatNPR(hotel.startingPriceNPR)}</div>
                         </div>
-                        <button className="px-4 py-2 rounded-xl bg-[#101D45] text-white font-bold text-xs hover:bg-[#F45B18]">
+                        <button className="px-4 py-2 rounded-xl bg-brand-navy text-white font-bold text-xs hover:bg-brand-primary">
                           Select Rooms
                         </button>
                       </div>
@@ -386,33 +386,33 @@ export const SearchResultsPage: React.FC = () => {
                           : `/buses/${bus.id}`
                       )
                     }
-                    className="group bg-white rounded-3xl p-5 border border-[#E8EAF0] hover:border-[#1769F5]/40 shadow-sm hover:shadow-card transition-all cursor-pointer"
+                    className="group bg-white rounded-3xl p-5 border border-line hover:border-brand-blue/40 shadow-sm hover:shadow-card transition-all cursor-pointer"
                   >
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#EEF4FE] text-[#1769F5] font-bold text-xs">
+                          <span className="px-2.5 py-0.5 rounded-full bg-brand-blue-subtle text-brand-blue font-bold text-xs">
                             {bus.busType}
                           </span>
-                          <span className="text-xs text-[#8F9BB3]">Reg: {bus.busNumber}</span>
+                          <span className="text-xs text-ink-muted">Reg: {bus.busNumber}</span>
                         </div>
-                        <h3 className="text-lg font-bold text-[#101D45] mt-1">{bus.operator}</h3>
-                        <div className="text-xs text-[#57647E] mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <h3 className="text-lg font-bold text-ink-primary mt-1">{bus.operator}</h3>
+                        <div className="text-xs text-ink-secondary mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                           <span>
-                            Departure: <span className="font-bold text-[#101D45] whitespace-nowrap">{bus.departureTime}</span> from {bus.from}
+                            Departure: <span className="font-bold text-ink-primary whitespace-nowrap">{bus.departureTime}</span> from {bus.from}
                           </span>
                           <span>
-                            Arrival: <span className="font-bold text-[#101D45] whitespace-nowrap">{bus.arrivalTime}</span> in {bus.to}
+                            Arrival: <span className="font-bold text-ink-primary whitespace-nowrap">{bus.arrivalTime}</span> in {bus.to}
                           </span>
                         </div>
                       </div>
 
-                      <div className="text-left sm:text-right w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-[#E8EAF0]">
+                      <div className="text-left sm:text-right w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-line">
                         <div>
-                          <div className="text-[11px] text-[#8F9BB3]">Seat Fare</div>
-                          <div className="text-xl font-black text-[#101D45]">{formatNPR(bus.priceNPR)}</div>
+                          <div className="text-[11px] text-ink-muted">Seat Fare</div>
+                          <div className="text-xl font-black text-ink-primary">{formatNPR(bus.priceNPR)}</div>
                         </div>
-                        <button className="px-4 py-2 mt-2 rounded-xl bg-[#F45B18] text-white font-bold text-xs hover:bg-[#DF4810] flex items-center gap-1.5">
+                        <button className="px-4 py-2 mt-2 rounded-xl bg-brand-primary text-white font-bold text-xs hover:bg-brand-primary-hover flex items-center gap-1.5">
                           <Armchair className="w-3.5 h-3.5" />
                           <span>Pick Seat</span>
                         </button>
@@ -430,41 +430,41 @@ export const SearchResultsPage: React.FC = () => {
                   <div
                     key={act.id}
                     onClick={() => navigate(`/activities/${act.id}`)}
-                    className="group bg-white rounded-3xl overflow-hidden border border-[#E8EAF0] shadow-card card-hover-lift cursor-pointer flex flex-col justify-between"
+                    className="group bg-white rounded-3xl overflow-hidden border border-line shadow-card card-hover-lift cursor-pointer flex flex-col justify-between"
                   >
                     <div>
                       <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
                         <img src={act.images[0]} alt={act.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <div className="absolute top-3 left-3 z-10">
-                          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#101D45] text-white">
+                          <span className="px-3 py-1 rounded-full text-xs font-bold bg-brand-navy text-white">
                             {act.category}
                           </span>
                         </div>
                         <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 px-2.5 py-1 rounded-xl bg-black/60 backdrop-blur-md text-white text-xs font-bold">
-                          <Star className="w-3.5 h-3.5 fill-[#FFB91F] text-[#FFB91F]" />
+                          <Star className="w-3.5 h-3.5 fill-brand-yellow text-brand-yellow" />
                           <span>{act.rating}</span>
                         </div>
                       </div>
 
                       <div className="p-5">
-                        <div className="text-xs text-[#57647E] mb-1 font-medium flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-[#F45B18]" />
+                        <div className="text-xs text-ink-secondary mb-1 font-medium flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5 text-brand-orange" />
                           <span>{act.location}</span>
                         </div>
-                        <h3 className="text-base font-bold text-[#101D45] group-hover:text-[#1769F5] transition-colors line-clamp-2">
+                        <h3 className="text-base font-bold text-ink-primary group-hover:text-brand-blue transition-colors line-clamp-2">
                           {act.title}
                         </h3>
-                        <p className="mt-2 text-xs text-[#57647E] line-clamp-2">{act.overview}</p>
+                        <p className="mt-2 text-xs text-ink-secondary line-clamp-2">{act.overview}</p>
                       </div>
                     </div>
 
                     <div className="p-5 pt-0">
-                      <div className="pt-3 border-t border-[#E8EAF0] flex items-center justify-between">
+                      <div className="pt-3 border-t border-line flex items-center justify-between">
                         <div>
-                          <div className="text-[11px] text-[#8F9BB3]">Per person</div>
-                          <div className="text-lg font-black text-[#101D45]">{formatNPR(act.priceNPR)}</div>
+                          <div className="text-[11px] text-ink-muted">Per person</div>
+                          <div className="text-lg font-black text-ink-primary">{formatNPR(act.priceNPR)}</div>
                         </div>
-                        <button className="px-4 py-2 rounded-xl bg-[#F45B18] text-white font-bold text-xs hover:bg-[#DF4810]">
+                        <button className="px-4 py-2 rounded-xl bg-brand-primary text-white font-bold text-xs hover:bg-brand-primary-hover">
                           Book Experience
                         </button>
                       </div>

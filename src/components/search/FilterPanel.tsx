@@ -42,9 +42,9 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
     <div className="space-y-6">
       {/* Price Range Slider */}
       <div>
-        <div className="flex items-center justify-between text-xs font-bold text-[#101D45] mb-2">
+        <div className="flex items-center justify-between text-xs font-bold text-ink-primary mb-2">
           <span>Maximum Price</span>
-          <span className="text-[#F45B18] font-black">{formatNPR(maxPrice)}</span>
+          <span className="text-brand-orange font-black">{formatNPR(maxPrice)}</span>
         </div>
         <input
           type="range"
@@ -54,9 +54,9 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
           value={maxPrice}
           onChange={(e) => onMaxPriceChange(Number(e.target.value))}
           aria-label="Maximum Price in NPR"
-          className="w-full accent-[#F45B18] cursor-pointer"
+          className="w-full accent-brand-primary cursor-pointer"
         />
-        <div className="flex justify-between text-[11px] text-[#8F9BB3] mt-1 font-medium">
+        <div className="flex justify-between text-[11px] text-ink-muted mt-1 font-medium">
           <span>NPR 1,000</span>
           <span>NPR 1,50,000</span>
         </div>
@@ -64,22 +64,22 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
 
       {/* Category-Specific Filters */}
       {activeCategory === 'tours' && (
-        <div className="pt-4 border-t border-[#E8EAF0]">
-          <div className="block text-xs font-bold uppercase tracking-wider text-[#8F9BB3] mb-2">
+        <div className="pt-4 border-t border-line">
+          <div className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">
             Trek Difficulty
           </div>
           <div className="space-y-2">
             {['All', 'Easy', 'Moderate', 'Challenging', 'Strenuous'].map((diff) => (
               <label
                 key={diff}
-                className="flex items-center gap-2.5 text-xs font-semibold text-[#57647E] cursor-pointer hover:text-[#101D45] py-0.5"
+                className="flex items-center gap-2.5 text-xs font-semibold text-ink-secondary cursor-pointer hover:text-ink-primary py-0.5"
               >
                 <input
                   type="radio"
                   name={`${radioNamePrefix}-difficulty`}
                   checked={selectedDifficulty === diff}
                   onChange={() => onDifficultyChange(diff)}
-                  className="accent-[#F45B18] w-4 h-4"
+                  className="accent-brand-primary w-4 h-4"
                 />
                 <span>{diff}</span>
               </label>
@@ -89,22 +89,22 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       )}
 
       {activeCategory === 'hotels' && (
-        <div className="pt-4 border-t border-[#E8EAF0]">
-          <div className="block text-xs font-bold uppercase tracking-wider text-[#8F9BB3] mb-2">
+        <div className="pt-4 border-t border-line">
+          <div className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">
             Property Type
           </div>
           <div className="space-y-2">
             {['All', 'Resort', 'Heritage Stay', 'Eco Lodge', 'Boutique Hotel'].map((type) => (
               <label
                 key={type}
-                className="flex items-center gap-2.5 text-xs font-semibold text-[#57647E] cursor-pointer hover:text-[#101D45] py-0.5"
+                className="flex items-center gap-2.5 text-xs font-semibold text-ink-secondary cursor-pointer hover:text-ink-primary py-0.5"
               >
                 <input
                   type="radio"
                   name={`${radioNamePrefix}-propType`}
                   checked={selectedPropertyType === type}
                   onChange={() => onPropertyTypeChange(type)}
-                  className="accent-[#F45B18] w-4 h-4"
+                  className="accent-brand-primary w-4 h-4"
                 />
                 <span>{type}</span>
               </label>
@@ -114,22 +114,22 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       )}
 
       {activeCategory === 'bus' && (
-        <div className="pt-4 border-t border-[#E8EAF0]">
-          <div className="block text-xs font-bold uppercase tracking-wider text-[#8F9BB3] mb-2">
+        <div className="pt-4 border-t border-line">
+          <div className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">
             Coach Class
           </div>
           <div className="space-y-2">
             {['All', 'Sofa', 'Super Deluxe', 'Tourist Express'].map((bType) => (
               <label
                 key={bType}
-                className="flex items-center gap-2.5 text-xs font-semibold text-[#57647E] cursor-pointer hover:text-[#101D45] py-0.5"
+                className="flex items-center gap-2.5 text-xs font-semibold text-ink-secondary cursor-pointer hover:text-ink-primary py-0.5"
               >
                 <input
                   type="radio"
                   name={`${radioNamePrefix}-busClass`}
                   checked={selectedBusType === bType}
                   onChange={() => onBusTypeChange(bType)}
-                  className="accent-[#F45B18] w-4 h-4"
+                  className="accent-brand-primary w-4 h-4"
                 />
                 <span>{bType === 'Sofa' ? '2x1 VIP Sofa Seater' : bType}</span>
               </label>
@@ -139,8 +139,8 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       )}
 
       {activeCategory === 'activities' && (
-        <div className="pt-4 border-t border-[#E8EAF0]">
-          <div className="block text-xs font-bold uppercase tracking-wider text-[#8F9BB3] mb-2">
+        <div className="pt-4 border-t border-line">
+          <div className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">
             Activity Genre
           </div>
           <div className="space-y-2">
@@ -148,14 +148,14 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
               (genre) => (
                 <label
                   key={genre}
-                  className="flex items-center gap-2.5 text-xs font-semibold text-[#57647E] cursor-pointer hover:text-[#101D45] py-0.5"
+                  className="flex items-center gap-2.5 text-xs font-semibold text-ink-secondary cursor-pointer hover:text-ink-primary py-0.5"
                 >
                   <input
                     type="radio"
                     name={`${radioNamePrefix}-actGenre`}
                     checked={selectedActivityCategory === genre}
                     onChange={() => onActivityCategoryChange(genre)}
-                    className="accent-[#F45B18] w-4 h-4"
+                    className="accent-brand-primary w-4 h-4"
                   />
                   <span>{genre}</span>
                 </label>
@@ -166,8 +166,8 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       )}
 
       {/* Minimum Rating Filter */}
-      <div className="pt-4 border-t border-[#E8EAF0]">
-        <div className="block text-xs font-bold uppercase tracking-wider text-[#8F9BB3] mb-2">
+      <div className="pt-4 border-t border-line">
+        <div className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">
           Minimum Guest Rating
         </div>
         <div className="space-y-2">
@@ -178,14 +178,14 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
           ].map((item) => (
             <label
               key={item.val}
-              className="flex items-center gap-2.5 text-xs font-semibold text-[#57647E] cursor-pointer hover:text-[#101D45] py-0.5"
+              className="flex items-center gap-2.5 text-xs font-semibold text-ink-secondary cursor-pointer hover:text-ink-primary py-0.5"
             >
               <input
                 type="radio"
                 name={`${radioNamePrefix}-minRate`}
                 checked={minRating === item.val}
                 onChange={() => onMinRatingChange(item.val)}
-                className="accent-[#F45B18] w-4 h-4"
+                className="accent-brand-primary w-4 h-4"
               />
               <span>{item.label}</span>
             </label>
@@ -194,10 +194,10 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       </div>
 
       {showReassurance && (
-        <div className="pt-4 border-t border-[#E8EAF0]">
-          <div className="p-3.5 rounded-2xl bg-[#F7F8FA] border border-[#E8EAF0] text-xs text-[#57647E]">
-            <div className="font-bold text-[#101D45] flex items-center gap-1.5 mb-1">
-              <ShieldCheck className="w-4 h-4 text-[#15803D]" />
+        <div className="pt-4 border-t border-line">
+          <div className="p-3.5 rounded-2xl bg-surface-secondary border border-line text-xs text-ink-secondary">
+            <div className="font-bold text-ink-primary flex items-center gap-1.5 mb-1">
+              <ShieldCheck className="w-4 h-4 text-feedback-success" />
               <span>Transparent Rates</span>
             </div>
             All prices are fixed in Nepalese Rupees (NPR). No tourist double-pricing markups.

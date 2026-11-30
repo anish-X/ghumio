@@ -77,11 +77,11 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({ onSearch }) => {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-surface-warm/95 via-surface-warm/85 to-surface-warm/50 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-r from-surface-warm/75 via-surface-warm/45 to-surface-warm/10 pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface-warm to-transparent pointer-events-none"
+        className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-warm to-transparent pointer-events-none"
       />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         

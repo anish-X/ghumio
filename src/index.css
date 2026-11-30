@@ -3,25 +3,37 @@
 @tailwind utilities;
 
 :root {
-  /* Brand Primary & Accents derived from Ghumio logo */
+  /* Brand Palette (derived from Ghumio logo) */
   --brand-orange: #f45b18;
   --brand-orange-hover: #df4810;
+  --brand-orange-subtle: #fff2eb;
+
+  /* Accessible primary action fill for white text (4.55:1 AA normal) */
+  --brand-primary: #d64106;
+  --brand-primary-hover: #b83503;
+
   --brand-yellow: #ffb91f;
+  --brand-yellow-subtle: #fff9eb;
   --brand-cyan: #08c5c9;
+  --brand-cyan-text: #0b7d80;
+  --brand-cyan-subtle: #e6fafb;
   --brand-blue: #1769f5;
   --brand-blue-hover: #0e56d1;
+  --brand-blue-subtle: #eef4fe;
   --brand-navy: #101d45;
+  --brand-navy-light: #1a2a5e;
+  --brand-navy-muted: #324068;
 
-  /* Neutrals */
+  /* Surfaces & Backgrounds */
   --bg-warm: #fffcf7;
   --surface: #ffffff;
   --surface-secondary: #f7f8fa;
   --surface-subtle: #f1f4f9;
 
-  /* Typography */
+  /* Typography (all >= 4.97:1 on light surfaces) */
   --text-primary: #101d45;
   --text-secondary: #57647e;
-  --text-muted: #8f9bb3;
+  --text-muted: #616c82;
 
   /* Borders */
   --border: #e8eaf0;
@@ -29,9 +41,33 @@
 
   /* Feedback */
   --success: #15803d;
-  --warning: #b7791f;
+  --success-subtle: #e8f8ee;
+  --warning: #966010;
+  --warning-subtle: #fff9eb;
   --error: #dc2626;
+  --error-text: #b91c1c;
+  --error-subtle: #fee2e2;
   --info: #1769f5;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
+
+  /* Shadows */
+  --shadow-card: 0 2px 10px rgba(16, 29, 69, 0.04), 0 1px 3px rgba(16, 29, 69, 0.02);
+  --shadow-card-hover: 0 12px 30px -10px rgba(16, 29, 69, 0.12), 0 4px 10px -2px rgba(16, 29, 69, 0.04);
+  --shadow-float: 0 20px 40px -15px rgba(16, 29, 69, 0.16);
+  --shadow-dropdown: 0 10px 25px -5px rgba(16, 29, 69, 0.1), 0 8px 10px -6px rgba(16, 29, 69, 0.06);
+
+  /* Spacing used by primitives */
+  --space-touch: 2.75rem; /* 44px minimum touch target */
+  --space-control-x: 1rem;
+  --space-control-y: 0.625rem;
+  --space-card-pad: 1.5rem;
 }
 
 body {
@@ -52,14 +88,14 @@ body {
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f4f9;
+  background: var(--surface-subtle);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd2df;
+  background: var(--border-strong);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #929eb2;
+  background: var(--text-muted);
 }
 
 /* Micro-interaction transitions */
@@ -83,9 +119,7 @@ textarea {
 }
 .card-hover-lift:hover {
   transform: translateY(-3px);
-  box-shadow:
-    0 14px 28px -10px rgba(16, 29, 69, 0.12),
-    0 6px 12px -3px rgba(16, 29, 69, 0.04);
+  box-shadow: var(--shadow-card-hover);
 }
 
 /* Remove default number input spinners */

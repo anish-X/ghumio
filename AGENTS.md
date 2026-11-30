@@ -106,22 +106,22 @@ Use these colors consistently throughout the application.
   --brand-blue: #1769f5;
   --brand-navy: #101d45;
 
-  --brand-primary: #f45b18;
-  --brand-primary-hover: #df4810;
+  --brand-primary: #d64106;
+  --brand-primary-hover: #b83503;
 
   --background: #fffcf7;
   --surface: #ffffff;
   --surface-secondary: #f7f8fa;
 
   --text-primary: #101d45;
-  --text-secondary: #657084;
-  --text-muted: #9299a8;
+  --text-secondary: #57647e;
+  --text-muted: #616c82;
 
   --border: #e8eaf0;
   --border-strong: #d7dbe5;
 
   --success: #15803d;
-  --warning: #b7791f;
+  --warning: #966010;
   --error: #dc2626;
   --info: #1769f5;
 }

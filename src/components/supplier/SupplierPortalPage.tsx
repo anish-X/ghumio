@@ -13,6 +13,7 @@ import {
 import { SUPPLIER_LISTINGS } from '../../data/mockData';
 import { formatNPR } from '../../lib/utils';
 import { toast } from 'sonner';
+import { Button, Input, Modal, Select } from '../ui';
 
 type SupplierTab = 'overview' | 'listings' | 'availability' | 'finance';
 const SUPPLIER_TABS: ReadonlySet<string> = new Set(['overview', 'listings', 'availability', 'finance']);
@@ -474,117 +475,90 @@ export const SupplierPortalPage: React.FC = () => {
 
       </div>
 
-      {/* Create / Edit Listing Modal */}
-      {listingModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
-            <button
+      {/* Create / Edit Listing Modal (Radix Dialog) */}
+      <Modal
+        open={listingModalOpen}
+        onOpenChange={(open) => {
+          setListingModalOpen(open);
+          if (!open) setEditingListingId(null);
+        }}
+        title={editingListingId ? 'Edit Marketplace Listing' : 'Publish New Experience'}
+        maxWidthClass="max-w-md"
+      >
+        <form onSubmit={handleSaveListing} className="space-y-3">
+          <Input
+            label="Listing Title"
+            type="text"
+            required
+            placeholder="e.g. Langtang Valley Gosaikunda Trek"
+            value={newTitle}
+            onChange={(e) => setNewTitle(e.target.value)}
+          />
+
+          <div className="grid grid-cols-2 gap-3">
+            <Select
+              label="Service Type"
+              value={newType}
+              onChange={(e) => setNewType(e.target.value)}
+              options={[
+                { value: 'Tour', label: 'Trekking Tour' },
+                { value: 'Hotel', label: 'Hotel Room' },
+                { value: 'Bus', label: 'Bus Seat' },
+                { value: 'Activity', label: 'Adventure Activity' },
+              ]}
+            />
+
+            <Input
+              label="Base Price (NPR)"
+              type="number"
+              value={newPrice}
+              onChange={(e) => setNewPrice(Number(e.target.value))}
+            />
+          </div>
+
+          {editingListingId ? (
+            <Select
+              label="Listing Status"
+              value={newStatus}
+              onChange={(e) => setNewStatus(e.target.value)}
+              options={[
+                { value: 'Active', label: 'Active' },
+                { value: 'Under Review', label: 'Under Review' },
+                { value: 'Paused', label: 'Paused' },
+              ]}
+            />
+          ) : (
+            <Select
+              label="Himalayan Region"
+              value={newDestination}
+              onChange={(e) => setNewDestination(e.target.value)}
+              options={[
+                { value: 'Pokhara', label: 'Pokhara' },
+                { value: 'Annapurna', label: 'Annapurna' },
+                { value: 'Everest', label: 'Everest / Khumbu' },
+                { value: 'Langtang', label: 'Langtang' },
+                { value: 'Mustang', label: 'Mustang' },
+              ]}
+            />
+          )}
+
+          <div className="pt-2 flex gap-2">
+            <Button type="submit" className="flex-1">
+              {editingListingId ? 'Save Changes' : 'Publish Listing'}
+            </Button>
+            <Button
               type="button"
+              variant="secondary"
               onClick={() => {
                 setListingModalOpen(false);
                 setEditingListingId(null);
               }}
-              aria-label="Close listing modal"
-              className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-800"
             >
-              <X className="w-5 h-5" />
-            </button>
-
-            <h3 className="text-lg font-black text-[#101D45]">
-              {editingListingId ? 'Edit Marketplace Listing' : 'Publish New Experience'}
-            </h3>
-
-            <form onSubmit={handleSaveListing} className="space-y-3">
-              <div>
-                <label className="block text-xs font-bold text-[#101D45] mb-1">Listing Title</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Langtang Valley Gosaikunda Trek"
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#E8EAF0] text-xs font-semibold text-[#101D45]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-[#101D45] mb-1">Service Type</label>
-                  <select
-                    value={newType}
-                    onChange={(e) => setNewType(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8EAF0] text-xs font-semibold text-[#101D45]"
-                  >
-                    <option value="Tour">Trekking Tour</option>
-                    <option value="Hotel">Hotel Room</option>
-                    <option value="Bus">Bus Seat</option>
-                    <option value="Activity">Adventure Activity</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[#101D45] mb-1">Base Price (NPR)</label>
-                  <input
-                    type="number"
-                    value={newPrice}
-                    onChange={(e) => setNewPrice(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8EAF0] text-xs font-semibold text-[#101D45]"
-                  />
-                </div>
-              </div>
-
-              {editingListingId ? (
-                <div>
-                  <label className="block text-xs font-bold text-[#101D45] mb-1">Listing Status</label>
-                  <select
-                    value={newStatus}
-                    onChange={(e) => setNewStatus(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8EAF0] text-xs font-semibold text-[#101D45]"
-                  >
-                    <option value="Active">Active</option>
-                    <option value="Under Review">Under Review</option>
-                    <option value="Paused">Paused</option>
-                  </select>
-                </div>
-              ) : (
-                <div>
-                  <label className="block text-xs font-bold text-[#101D45] mb-1">Himalayan Region</label>
-                  <select
-                    value={newDestination}
-                    onChange={(e) => setNewDestination(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-[#E8EAF0] text-xs font-semibold text-[#101D45]"
-                  >
-                    <option value="Pokhara">Pokhara</option>
-                    <option value="Annapurna">Annapurna</option>
-                    <option value="Everest">Everest / Khumbu</option>
-                    <option value="Langtang">Langtang</option>
-                    <option value="Mustang">Mustang</option>
-                  </select>
-                </div>
-              )}
-
-              <div className="pt-2 flex gap-2">
-                <button
-                  type="submit"
-                  className="flex-1 py-3 rounded-xl bg-[#F45B18] text-white font-bold text-xs"
-                >
-                  {editingListingId ? 'Save Changes' : 'Publish Listing'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setListingModalOpen(false);
-                    setEditingListingId(null);
-                  }}
-                  className="px-4 py-3 rounded-xl border border-[#E8EAF0] text-xs font-bold text-[#57647E]"
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
+              Cancel
+            </Button>
           </div>
-        </div>
-      )}
+        </form>
+      </Modal>
 
     </div>
   );

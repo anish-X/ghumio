@@ -18,6 +18,7 @@ import { BookingRecord } from '../../types';
 import { formatNPR } from '../../lib/utils';
 import { toast } from 'sonner';
 import { useBookings } from '../../context/BookingsContext';
+import { Button, Modal, Select } from '../ui';
 
 export const MyTripsPage: React.FC = () => {
   const { bookings, cancelBooking } = useBookings();
@@ -225,30 +226,18 @@ export const MyTripsPage: React.FC = () => {
 
       </div>
 
-      {/* Voucher Detail Modal */}
-      {selectedBookingForModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl relative">
-            <button
-              onClick={() => setSelectedBookingForModal(null)}
-              className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-800"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#EEF4FE] text-[#1769F5] flex items-center justify-center">
-                <FileText className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-lg font-black text-[#101D45]">Official Ghumio E-Voucher</h3>
-                <div className="text-xs font-mono font-bold text-[#F45B18]">
-                  Code: {selectedBookingForModal.bookingCode}
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#F7F8FA] border border-[#E8EAF0] space-y-2 text-xs text-[#57647E]">
+      {/* Voucher Detail Modal (Radix Dialog) */}
+      <Modal
+        open={Boolean(selectedBookingForModal)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedBookingForModal(null);
+        }}
+        title="Official Ghumio E-Voucher"
+        description={selectedBookingForModal ? `Code: ${selectedBookingForModal.bookingCode}` : undefined}
+      >
+        {selectedBookingForModal && (
+          <div className="space-y-5">
+            <div className="p-4 rounded-xl bg-surface-secondary border border-line space-y-2 text-xs text-ink-secondary">
               <div><strong>Service:</strong> {selectedBookingForModal.itemTitle}</div>
               <div><strong>Destination:</strong> {selectedBookingForModal.destination}</div>
               <div><strong>Travel Date:</strong> {selectedBookingForModal.travelDate}</div>
@@ -257,91 +246,81 @@ export const MyTripsPage: React.FC = () => {
             </div>
 
             <div className="pt-2 flex gap-3">
-              <button
+              <Button
+                type="button"
                 onClick={() => {
                   toast.success('PDF Voucher downloaded to device.');
                   setSelectedBookingForModal(null);
                 }}
-                className="flex-1 py-3 rounded-xl bg-[#101D45] text-white font-bold text-xs flex items-center justify-center gap-2"
+                className="flex-1 bg-brand-navy hover:bg-brand-navy-light"
               >
                 <Download className="w-4 h-4" />
                 <span>Save E-Voucher</span>
-              </button>
-              <button
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
                 onClick={() => setSelectedBookingForModal(null)}
-                className="px-5 py-3 rounded-xl border border-[#E8EAF0] text-xs font-bold text-[#57647E]"
               >
                 Close
-              </button>
+              </Button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </Modal>
 
-      {/* Cancellation Request Modal */}
-      {cancelModalBooking && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl relative">
-            <button
-              onClick={() => setCancelModalBooking(null)}
-              className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-800"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#FEE2E2] text-[#DC2626] flex items-center justify-center">
-                <AlertCircle className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-lg font-black text-[#101D45]">Request Cancellation</h3>
-                <div className="text-xs text-[#8F9BB3]">
-                  Booking Reference: {cancelModalBooking.bookingCode}
-                </div>
-              </div>
-            </div>
-
-            <p className="text-xs text-[#57647E] leading-relaxed">
+      {/* Cancellation Request Modal (Radix Dialog) */}
+      <Modal
+        open={Boolean(cancelModalBooking)}
+        onOpenChange={(open) => {
+          if (!open) setCancelModalBooking(null);
+        }}
+        title="Request Cancellation"
+        description={cancelModalBooking ? `Booking Reference: ${cancelModalBooking.bookingCode}` : undefined}
+        maxWidthClass="max-w-md"
+      >
+        {cancelModalBooking && (
+          <div className="space-y-5">
+            <p className="text-xs text-ink-secondary leading-relaxed">
               Are you sure you wish to cancel this reservation for <strong>{cancelModalBooking.itemTitle}</strong>?
             </p>
 
-            <div>
-              <label className="block text-xs font-bold text-[#101D45] mb-1">
-                Reason for Cancellation
-              </label>
-              <select
-                value={cancelReason}
-                onChange={(e) => setCancelReason(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#E8EAF0] text-xs font-semibold text-[#101D45]"
-              >
-                <option value="Change of travel dates">Change of travel dates</option>
-                <option value="Flight delay / mountain weather">Flight delay / mountain weather</option>
-                <option value="Health / altitude acclimatization">Health / altitude acclimatization</option>
-                <option value="Found alternative itinerary">Found alternative itinerary</option>
-              </select>
-            </div>
+            <Select
+              label="Reason for Cancellation"
+              value={cancelReason}
+              onChange={(e) => setCancelReason(e.target.value)}
+              options={[
+                { value: 'Change of travel dates', label: 'Change of travel dates' },
+                { value: 'Flight delay / mountain weather', label: 'Flight delay / mountain weather' },
+                { value: 'Health / altitude acclimatization', label: 'Health / altitude acclimatization' },
+                { value: 'Found alternative itinerary', label: 'Found alternative itinerary' },
+              ]}
+            />
 
-            <div className="p-3 rounded-xl bg-[#FFF9EB] border border-[#FFB91F]/30 text-[11px] text-[#B7791F]">
+            <div className="p-3 rounded-xl bg-feedback-warning-subtle border border-brand-yellow/30 text-xs text-feedback-warning">
               Refund policy: In prototype mode, 100% of the simulated fare ({formatNPR(cancelModalBooking.pricing.totalAmountNPR)}) will be credited to your test wallet.
             </div>
 
             <div className="flex gap-3">
-              <button
+              <Button
+                type="button"
+                variant="danger"
                 onClick={handleConfirmCancel}
-                className="flex-1 py-3 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-xs"
+                className="flex-1"
               >
                 Confirm Cancellation
-              </button>
-              <button
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
                 onClick={() => setCancelModalBooking(null)}
-                className="px-4 py-3 rounded-xl border border-[#E8EAF0] text-xs font-bold text-[#57647E]"
               >
                 Keep Trip
-              </button>
+              </Button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </Modal>
 
     </div>
   );

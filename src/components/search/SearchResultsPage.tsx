@@ -33,6 +33,7 @@ import {
 } from '../../domain/routing';
 import { FilterPanel } from './FilterPanel';
 import { NotFoundPage } from '../common/NotFoundPage';
+import { Button, Sheet } from '../ui';
 
 export const SearchResultsPage: React.FC = () => {
   const { category } = useParams<{ category: string }>();
@@ -479,66 +480,48 @@ export const SearchResultsPage: React.FC = () => {
 
       </div>
 
-      {/* Mobile Filters Drawer */}
-      {mobileFilterOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Filter Experiences"
-          className="fixed inset-0 z-50 flex bg-black/50 backdrop-blur-sm lg:hidden"
-        >
-          <div className="ml-auto w-full max-w-xs bg-white h-full p-6 overflow-y-auto space-y-6 flex flex-col justify-between">
-            <div className="space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-[#E8EAF0]">
-                <h3 className="font-bold text-base text-[#101D45]">Filters</h3>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handleResetFilters}
-                    className="text-xs text-[#1769F5] font-semibold"
-                  >
-                    Clear all
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMobileFilterOpen(false)}
-                    aria-label="Close Filters"
-                    className="p-2 text-[#57647E]"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-              </div>
-
-              <FilterPanel
-                activeCategory={activeCategory}
-                maxPrice={parsed.maxPrice}
-                onMaxPriceChange={(v) => updateSearchState({ maxPrice: v })}
-                selectedDifficulty={parsed.difficulty}
-                onDifficultyChange={(v) => updateSearchState({ difficulty: v })}
-                selectedPropertyType={parsed.propertyType}
-                onPropertyTypeChange={(v) => updateSearchState({ propertyType: v })}
-                selectedBusType={parsed.busType}
-                onBusTypeChange={(v) => updateSearchState({ busType: v })}
-                selectedActivityCategory={parsed.activityCategory}
-                onActivityCategoryChange={(v) => updateSearchState({ activityCategory: v })}
-                minRating={parsed.minRating}
-                onMinRatingChange={(v) => updateSearchState({ minRating: v })}
-                radioNamePrefix="mobile"
-                showReassurance={false}
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setMobileFilterOpen(false)}
-              className="w-full py-3 rounded-2xl bg-[#F45B18] text-white font-bold text-sm shadow-sm shrink-0"
-            >
-              Apply Filters ({currentCount})
-            </button>
-          </div>
-        </div>
-      )}
+      {/* Mobile Filters Drawer (Radix Dialog Sheet) */}
+      <Sheet
+        open={mobileFilterOpen}
+        onOpenChange={setMobileFilterOpen}
+        title="Filters"
+        headerAction={
+          <button
+            type="button"
+            onClick={handleResetFilters}
+            className="text-xs text-brand-blue font-semibold px-2 py-1 rounded hover:bg-surface-secondary"
+          >
+            Clear all
+          </button>
+        }
+        footer={
+          <Button
+            type="button"
+            onClick={() => setMobileFilterOpen(false)}
+            className="w-full"
+          >
+            Apply Filters ({currentCount})
+          </Button>
+        }
+      >
+        <FilterPanel
+          activeCategory={activeCategory}
+          maxPrice={parsed.maxPrice}
+          onMaxPriceChange={(v) => updateSearchState({ maxPrice: v })}
+          selectedDifficulty={parsed.difficulty}
+          onDifficultyChange={(v) => updateSearchState({ difficulty: v })}
+          selectedPropertyType={parsed.propertyType}
+          onPropertyTypeChange={(v) => updateSearchState({ propertyType: v })}
+          selectedBusType={parsed.busType}
+          onBusTypeChange={(v) => updateSearchState({ busType: v })}
+          selectedActivityCategory={parsed.activityCategory}
+          onActivityCategoryChange={(v) => updateSearchState({ activityCategory: v })}
+          minRating={parsed.minRating}
+          onMinRatingChange={(v) => updateSearchState({ minRating: v })}
+          radioNamePrefix="mobile"
+          showReassurance={false}
+        />
+      </Sheet>
     </div>
   );
 };

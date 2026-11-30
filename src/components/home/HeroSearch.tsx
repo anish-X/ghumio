@@ -7,43 +7,34 @@ import {
   Search, 
   MapPin, 
   Calendar, 
-  Users, 
-  ArrowRight,
-  ShieldCheck,
   CheckCircle2,
-  TrendingUp,
-  Clock
+  TrendingUp
 } from 'lucide-react';
-import { ServiceCategory, AppView } from '../../types';
+import { ServiceCategory } from '../../types';
 
 interface HeroSearchProps {
   onSearch: (category: ServiceCategory, query?: string, destination?: string) => void;
-  onNavigate: (view: AppView) => void;
 }
 
-export const HeroSearch: React.FC<HeroSearchProps> = ({ onSearch, onNavigate }) => {
+export const HeroSearch: React.FC<HeroSearchProps> = ({ onSearch }) => {
   const [activeTab, setActiveTab] = useState<ServiceCategory>('tours');
 
   // Tour search state
   const [tourDestination, setTourDestination] = useState('All Nepal');
   const [tourMonth, setTourMonth] = useState('Autumn & Spring (Oct - Apr)');
-  const [tourTravelers, setTourTravelers] = useState('2 Trekkers');
 
   // Hotel search state
   const [hotelDestination, setHotelDestination] = useState('Pokhara');
   const [checkInDate, setCheckInDate] = useState('2026-11-10');
   const [checkOutDate, setCheckOutDate] = useState('2026-11-14');
-  const [hotelGuests, setHotelGuests] = useState('2 Adults, 1 Room');
 
   // Bus search state
   const [busFrom, setBusFrom] = useState('Kathmandu (Sorhakhutte)');
   const [busTo, setBusTo] = useState('Pokhara (Tourist Bus Park)');
   const [busDate, setBusDate] = useState('2026-11-04');
-  const [busPassengers, setBusPassengers] = useState('2 Seats');
 
   // Activity search state
   const [activityLocation, setActivityLocation] = useState('Pokhara');
-  const [activityCategory, setActivityCategory] = useState('All Activities');
   const [activityDate, setActivityDate] = useState('2026-11-05');
 
   const handleSearchSubmit = (e: React.FormEvent) => {

@@ -1,19 +1,14 @@
 import React, { useState } from 'react';
 import { 
-  ShieldCheck, 
   BarChart2, 
-  Users, 
-  Layers, 
   RotateCcw, 
   ArrowLeft, 
   Check, 
   X, 
   TrendingUp, 
-  AlertTriangle,
   Building,
   FileCheck,
-  Search,
-  Filter
+  Search
 } from 'lucide-react';
 import { AppView } from '../../types';
 import { ADMIN_STATS } from '../../data/mockData';
@@ -24,8 +19,28 @@ interface AdminDashboardPageProps {
   onNavigate: (view: AppView) => void;
 }
 
+type AdminTab = 'overview' | 'moderation' | 'suppliers' | 'refunds';
+
+const REGISTERED_OPERATORS = [
+  { name: 'Jagadamba VIP Travels', category: 'Bus Fleet', location: 'Kathmandu / Pokhara', status: 'Active (Tier 1)', rating: 4.92 },
+  { name: 'Highland Sherpa Explorations', category: 'Trekking & Expeditions', location: 'Thamel, Kathmandu', status: 'Active (Tier 1)', rating: 4.96 },
+  { name: 'The Pavilions Himalayas Group', category: 'Luxury Stays', location: 'Pokhara Lakeside', status: 'Active (Tier 1)', rating: 4.96 },
+  { name: 'Skyline Paragliding Pokhara', category: 'Air Adventure', location: 'Sarangkot, Pokhara', status: 'Active', rating: 4.96 },
+];
+
 export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNavigate }) => {
-  const [activeTab, setActiveTab] = useState<'overview' | 'moderation' | 'suppliers' | 'refunds'>('overview');
+  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+  const [operatorSearch, setOperatorSearch] = useState('');
+  const [refundRequests, setRefundRequests] = useState([
+    {
+      id: 'ref-1',
+      bookingCode: 'GHM-654122',
+      title: 'Booking GHM-654122 (Kathmandu to Pokhara Bus)',
+      reason: 'Customer rescheduled due to heavy Prithvi highway landslide alert.',
+      amountNPR: 3885,
+      status: 'pending' as 'pending' | 'approved',
+    },
+  ]);
   
   // Pending moderation items mock state
   const [pendingListings, setPendingListings] = useState([
@@ -104,17 +119,17 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
         
         {/* Navigation Tabs */}
         <div className="flex items-center gap-2 border-b border-[#D7DBE5] pb-4 mb-6 overflow-x-auto">
-          {[
+          {([
             { id: 'overview', label: 'Platform Metrics', icon: <BarChart2 className="w-4 h-4" /> },
             { id: 'moderation', label: `Listing Moderation (${pendingListings.length})`, icon: <FileCheck className="w-4 h-4" /> },
             { id: 'suppliers', label: 'Registered Operators (124)', icon: <Building className="w-4 h-4" /> },
-            { id: 'refunds', label: 'Disputes & Refunds (2)', icon: <RotateCcw className="w-4 h-4" /> },
-          ].map((tab) => {
+            { id: 'refunds', label: `Disputes & Refunds (${refundRequests.filter((r) => r.status === 'pending').length})`, icon: <RotateCcw className="w-4 h-4" /> },
+          ] as { id: AdminTab; label: string; icon: React.ReactNode }[]).map((tab) => {
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                   active
                     ? 'bg-[#101D45] text-white shadow-sm'
@@ -284,42 +299,67 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
         )}
 
         {/* Tab 3: Suppliers */}
-        {activeTab === 'suppliers' && (
-          <div className="bg-white rounded-2xl border border-[#D7DBE5] shadow-sm p-6 space-y-4">
-            <div className="flex justify-between items-center">
-              <div>
-                <h3 className="font-bold text-base text-[#101D45]">Verified Travel Partners</h3>
-                <p className="text-xs text-[#8F9BB3]">Authorized agencies, bus transport lines, and hotel chains in Nepal.</p>
-              </div>
-              <div className="flex items-center gap-2 bg-[#F7F8FA] border border-[#E8EAF0] px-3 py-1.5 rounded-xl text-xs">
-                <Search className="w-3.5 h-3.5 text-[#8F9BB3]" />
-                <input placeholder="Search operator..." className="bg-transparent focus:outline-none text-xs" />
-              </div>
-            </div>
-
-            <div className="divide-y divide-[#E8EAF0] text-xs text-[#101D45]">
-              {[
-                { name: 'Jagadamba VIP Travels', category: 'Bus Fleet', location: 'Kathmandu / Pokhara', status: 'Active (Tier 1)', rating: 4.92 },
-                { name: 'Highland Sherpa Explorations', category: 'Trekking & Expeditions', location: 'Thamel, Kathmandu', status: 'Active (Tier 1)', rating: 4.96 },
-                { name: 'The Pavilions Himalayas Group', category: 'Luxury Stays', location: 'Pokhara Lakeside', status: 'Active (Tier 1)', rating: 4.96 },
-                { name: 'Skyline Paragliding Pokhara', category: 'Air Adventure', location: 'Sarangkot, Pokhara', status: 'Active', rating: 4.96 },
-              ].map((s, idx) => (
-                <div key={idx} className="py-3.5 flex items-center justify-between">
-                  <div>
-                    <div className="font-bold text-sm">{s.name}</div>
-                    <div className="text-[#57647E]">{s.category} • {s.location}</div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <span className="font-bold text-[#FFB91F]">{s.rating} ★</span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F8EE] text-[#15803D]">
-                      {s.status}
-                    </span>
-                  </div>
+        {activeTab === 'suppliers' && (() => {
+          const query = operatorSearch.trim().toLowerCase();
+          const filteredOperators = REGISTERED_OPERATORS.filter(
+            (op) =>
+              !query ||
+              op.name.toLowerCase().includes(query) ||
+              op.category.toLowerCase().includes(query) ||
+              op.location.toLowerCase().includes(query)
+          );
+          return (
+            <div className="bg-white rounded-2xl border border-[#D7DBE5] shadow-sm p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+                <div>
+                  <h3 className="font-bold text-base text-[#101D45]">Verified Travel Partners</h3>
+                  <p className="text-xs text-[#8F9BB3]">Authorized agencies, bus transport lines, and hotel chains in Nepal.</p>
                 </div>
-              ))}
+                <div className="flex items-center gap-2 bg-[#F7F8FA] border border-[#E8EAF0] px-3 py-1.5 rounded-xl text-xs">
+                  <Search className="w-3.5 h-3.5 text-[#8F9BB3] shrink-0" />
+                  <input
+                    type="search"
+                    value={operatorSearch}
+                    onChange={(e) => setOperatorSearch(e.target.value)}
+                    placeholder="Search operator..."
+                    aria-label="Search operator"
+                    className="bg-transparent focus:outline-none text-xs text-[#101D45] w-full sm:w-44"
+                  />
+                </div>
+              </div>
+
+              {filteredOperators.length === 0 ? (
+                <div className="py-8 text-center text-xs text-[#57647E]">
+                  No operators matching &ldquo;{operatorSearch}&rdquo;.{' '}
+                  <button
+                    type="button"
+                    onClick={() => setOperatorSearch('')}
+                    className="text-[#1769F5] font-bold hover:underline"
+                  >
+                    Clear search
+                  </button>
+                </div>
+              ) : (
+                <div className="divide-y divide-[#E8EAF0] text-xs text-[#101D45]">
+                  {filteredOperators.map((s, idx) => (
+                    <div key={idx} className="py-3.5 flex items-center justify-between gap-4">
+                      <div>
+                        <div className="font-bold text-sm">{s.name}</div>
+                        <div className="text-[#57647E]">{s.category} • {s.location}</div>
+                      </div>
+                      <div className="flex items-center gap-4 shrink-0">
+                        <span className="font-bold text-[#FFB91F]">{s.rating} ★</span>
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F8EE] text-[#15803D]">
+                          {s.status}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* Tab 4: Disputes & Refunds */}
         {activeTab === 'refunds' && (
@@ -330,19 +370,38 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-4 rounded-xl border border-[#E8EAF0] bg-[#FDFDFE] flex items-center justify-between">
-                <div>
-                  <span className="font-bold text-[#101D45]">Booking GHM-654122 (Kathmandu to Pokhara Bus)</span>
-                  <div className="text-[#57647E]">Reason: Customer rescheduled due to heavy Prithvi highway landslide alert.</div>
-                  <div className="text-[11px] text-[#B7791F] font-semibold mt-0.5">Simulated Amount: NPR 3,885</div>
-                </div>
-                <button
-                  onClick={() => toast.success('Simulated refund voucher credited.')}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#101D45] text-white font-bold hover:bg-[#15803D]"
+              {refundRequests.map((req) => (
+                <div
+                  key={req.id}
+                  className="p-4 rounded-xl border border-[#E8EAF0] bg-[#FDFDFE] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  Approve Refund
-                </button>
-              </div>
+                  <div>
+                    <span className="font-bold text-[#101D45]">{req.title}</span>
+                    <div className="text-[#57647E]">{req.reason}</div>
+                    <div className="text-[11px] text-[#B7791F] font-semibold mt-0.5">
+                      Simulated Amount: {formatNPR(req.amountNPR)}
+                    </div>
+                  </div>
+                  {req.status === 'approved' ? (
+                    <span className="px-3 py-1.5 rounded-xl bg-[#E8F8EE] text-[#15803D] font-bold text-xs shrink-0 self-start sm:self-center">
+                      Refund Approved (Mock)
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRefundRequests((prev) =>
+                          prev.map((r) => (r.id === req.id ? { ...r, status: 'approved' } : r))
+                        );
+                        toast.success(`Simulated refund voucher credited for ${req.bookingCode}.`);
+                      }}
+                      className="px-3.5 py-2 rounded-xl bg-[#101D45] text-white font-bold hover:bg-[#15803D] shrink-0 self-start sm:self-center"
+                    >
+                      Approve Refund
+                    </button>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         )}

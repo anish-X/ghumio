@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Toaster, toast } from 'sonner';
+import { Toaster } from 'sonner';
 import { AppView, ServiceCategory, TourItem, HotelItem, BusItem, ActivityItem, BookingRecord, HotelRoom } from './types';
 import { TOURS_DATA, HOTELS_DATA, BUSES_DATA, ACTIVITIES_DATA, INITIAL_BOOKINGS } from './data/mockData';
+import { WishlistProvider } from './context/WishlistContext';
 
 // Layout & Common
 import { Header } from './components/common/Header';
@@ -145,6 +146,7 @@ export function App() {
   const isDedicatedPortal = currentView.type === 'supplier-portal' || currentView.type === 'admin-dashboard';
 
   return (
+    <WishlistProvider>
     <div className="min-h-screen flex flex-col bg-[#FFFCF7] text-[#101D45] selection:bg-[#F45B18]/15 selection:text-[#F45B18]">
       <Toaster position="top-right" richColors />
 
@@ -162,7 +164,6 @@ export function App() {
           <>
             <HeroSearch 
               onSearch={handleSearch} 
-              onNavigate={handleNavigate} 
             />
             <DestinationGrid 
               onSelectDestination={(dest) => handleSearch('tours', dest, dest)} 
@@ -297,6 +298,7 @@ export function App() {
 
       {!isDedicatedPortal && <Footer onNavigate={handleNavigate} />}
     </div>
+    </WishlistProvider>
   );
 }
 

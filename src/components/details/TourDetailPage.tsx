@@ -10,15 +10,14 @@ import {
   Users, 
   ChevronDown, 
   ChevronUp, 
-  Mountain, 
   ArrowLeft,
   Share2,
-  Heart,
-  AlertCircle
+  Heart
 } from 'lucide-react';
 import { TourItem, AppView } from '../../types';
 import { formatNPR } from '../../lib/utils';
 import { toast } from 'sonner';
+import { useWishlist } from '../../context/WishlistContext';
 
 interface TourDetailPageProps {
   tour: TourItem;
@@ -31,15 +30,48 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({ tour, onNavigate
   const [travelersCount, setTravelersCount] = useState(2);
   const [expandedDay, setExpandedDay] = useState<number | null>(1);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const { isSaved, toggleSaved } = useWishlist();
+  const saved = isSaved(tour.id);
 
   const totalPrice = tour.priceNPR * travelersCount;
 
-  const handleShare = () => {
-    toast.success('Tour link copied to clipboard!');
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: tour.title,
+          text: `${tour.title} (${tour.duration}) on Ghumio`,
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        toast.success('Tour link copied to clipboard!');
+        return;
+      } catch {
+        // Fall through to error toast
+      }
+    }
+
+    toast.error('Unable to copy link in this browser.');
   };
 
   const handleSave = () => {
-    toast.success('Added to your Ghumio Saved Expeditions');
+    const added = toggleSaved(tour.id);
+    if (added) {
+      toast.success('Saved to your Ghumio wishlist (stored locally).');
+    } else {
+      toast.info('Removed from your saved wishlist.');
+    }
   };
 
   return (
@@ -58,18 +90,27 @@ export const TourDetailPage: React.FC<TourDetailPageProps> = ({ tour, onNavigate
 
           <div className="flex items-center gap-2">
             <button 
+              type="button"
               onClick={handleShare}
               className="p-2.5 rounded-xl bg-white border border-[#E8EAF0] text-[#57647E] hover:text-[#101D45] hover:bg-[#F7F8FA]"
               title="Share Tour"
+              aria-label="Share Tour"
             >
               <Share2 className="w-4 h-4" />
             </button>
             <button 
+              type="button"
               onClick={handleSave}
-              className="p-2.5 rounded-xl bg-white border border-[#E8EAF0] text-[#57647E] hover:text-[#DC2626] hover:bg-[#F7F8FA]"
-              title="Save Tour"
+              aria-pressed={saved}
+              aria-label={saved ? 'Remove from saved wishlist' : 'Save to wishlist'}
+              className={`p-2.5 rounded-xl bg-white border transition-colors ${
+                saved
+                  ? 'border-[#DC2626]/30 text-[#DC2626] bg-[#FEE2E2]/30'
+                  : 'border-[#E8EAF0] text-[#57647E] hover:text-[#DC2626] hover:bg-[#F7F8FA]'
+              }`}
+              title={saved ? 'Saved in Wishlist' : 'Save Tour'}
             >
-              <Heart className="w-4 h-4" />
+              <Heart className={`w-4 h-4 ${saved ? 'fill-[#DC2626]' : ''}`} />
             </button>
           </div>
         </div>

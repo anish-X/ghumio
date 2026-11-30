@@ -1,22 +1,13 @@
 import React, { useState } from 'react';
 import { 
-  BriefcaseBusiness, 
   BarChart3, 
   ListPlus, 
   Calendar as CalendarIcon, 
   CreditCard, 
-  Users, 
   ArrowLeft, 
   Plus, 
-  CheckCircle2, 
-  Clock, 
-  Search, 
   TrendingUp, 
-  Building2, 
-  AlertCircle,
-  X,
-  FileCheck,
-  ShieldCheck
+  X
 } from 'lucide-react';
 import { AppView } from '../../types';
 import { SUPPLIER_LISTINGS } from '../../data/mockData';
@@ -27,30 +18,105 @@ interface SupplierPortalPageProps {
   onNavigate: (view: AppView) => void;
 }
 
-export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNavigate }) => {
-  const [activeTab, setActiveTab] = useState<'overview' | 'listings' | 'availability' | 'finance'>('overview');
-  const [listings, setListings] = useState(SUPPLIER_LISTINGS);
-  const [newListingModal, setNewListingModal] = useState(false);
+type SupplierTab = 'overview' | 'listings' | 'availability' | 'finance';
 
-  // New Listing Form
+interface IncomingSupplierBooking {
+  id: string;
+  refCode: string;
+  packageTitle: string;
+  travelerName: string;
+  travelDate: string;
+  amountNPR: number;
+  status: string;
+  suggestedGuide: string;
+  assignedGuide: string | null;
+}
+
+const INITIAL_INCOMING_BOOKINGS: IncomingSupplierBooking[] = [
+  {
+    id: 'sb-1',
+    refCode: 'GHM-882190',
+    packageTitle: 'Annapurna Circuit Trek (2 Pax)',
+    travelerName: 'Aarav Sharma',
+    travelDate: '2026-11-15',
+    amountNPR: 138850,
+    status: 'Confirmed',
+    suggestedGuide: 'Ram Sherpa',
+    assignedGuide: null,
+  },
+  {
+    id: 'sb-2',
+    refCode: 'GHM-771249',
+    packageTitle: 'Mardi Himal Ridge (4 Pax)',
+    travelerName: 'David Miller (UK)',
+    travelDate: '2026-11-20',
+    amountNPR: 98000,
+    status: 'Confirmed',
+    suggestedGuide: 'Pasang Sherpa',
+    assignedGuide: null,
+  },
+];
+
+export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNavigate }) => {
+  const [activeTab, setActiveTab] = useState<SupplierTab>('overview');
+  const [listings, setListings] = useState(SUPPLIER_LISTINGS);
+  const [incomingBookings, setIncomingBookings] = useState<IncomingSupplierBooking[]>(INITIAL_INCOMING_BOOKINGS);
+  const [listingModalOpen, setListingModalOpen] = useState(false);
+  const [editingListingId, setEditingListingId] = useState<string | null>(null);
+
+  // Listing Form (Create / Edit)
   const [newTitle, setNewTitle] = useState('');
   const [newType, setNewType] = useState('Tour');
   const [newPrice, setNewPrice] = useState(35000);
   const [newDestination, setNewDestination] = useState('Pokhara');
+  const [newStatus, setNewStatus] = useState('Active');
 
-  const handleCreateListing = (e: React.FormEvent) => {
+  const openCreateModal = () => {
+    setEditingListingId(null);
+    setNewTitle('');
+    setNewType('Tour');
+    setNewPrice(35000);
+    setNewDestination('Pokhara');
+    setNewStatus('Active');
+    setListingModalOpen(true);
+  };
+
+  const openEditModal = (listing: (typeof SUPPLIER_LISTINGS)[number]) => {
+    setEditingListingId(listing.id);
+    setNewTitle(listing.title);
+    setNewType(listing.type);
+    setNewPrice(listing.priceNPR);
+    setNewStatus(listing.status);
+    setListingModalOpen(true);
+  };
+
+  const handleSaveListing = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newTitle) {
+    if (!newTitle.trim()) {
       toast.error('Listing title is required.');
+      return;
+    }
+
+    if (editingListingId) {
+      setListings((prev) =>
+        prev.map((item) =>
+          item.id === editingListingId
+            ? { ...item, title: newTitle.trim(), type: newType, priceNPR: Number(newPrice), status: newStatus }
+            : item
+        )
+      );
+      setListingModalOpen(false);
+      setEditingListingId(null);
+      toast.success(`Updated "${newTitle.trim()}"`);
       return;
     }
 
     const created = {
       id: `sup-${Date.now()}`,
-      title: newTitle,
+      title: newTitle.trim(),
       type: newType,
       priceNPR: Number(newPrice),
-      status: 'Active',
+      status: newStatus,
       rating: 5.0,
       bookingsCount: 0,
       revenueNPR: 0,
@@ -58,9 +124,18 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
     };
 
     setListings([created, ...listings]);
-    setNewListingModal(false);
+    setListingModalOpen(false);
     setNewTitle('');
-    toast.success(`"${newTitle}" successfully published to Ghumio marketplace.`);
+    toast.success(`"${created.title}" published to mock catalog.`);
+  };
+
+  const handleAssignGuide = (bookingId: string) => {
+    const target = incomingBookings.find((b) => b.id === bookingId);
+    if (!target) return;
+    setIncomingBookings((prev) =>
+      prev.map((b) => (b.id === bookingId ? { ...b, assignedGuide: b.suggestedGuide } : b))
+    );
+    toast.success(`Guide ${target.suggestedGuide} assigned to booking ${target.refCode}.`);
   };
 
   const totalRevenue = listings.reduce((sum, l) => sum + l.revenueNPR, 0);
@@ -111,17 +186,17 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
         {/* Navigation Tabs */}
         <div className="flex items-center justify-between border-b border-[#E8EAF0] pb-4 mb-6">
           <div className="flex items-center gap-2 overflow-x-auto">
-            {[
+            {([
               { id: 'overview', label: 'Dashboard Overview', icon: <BarChart3 className="w-4 h-4" /> },
               { id: 'listings', label: `My Listings (${listings.length})`, icon: <ListPlus className="w-4 h-4" /> },
               { id: 'availability', label: 'Departure Calendar', icon: <CalendarIcon className="w-4 h-4" /> },
               { id: 'finance', label: 'Earnings & Bank Settlements', icon: <CreditCard className="w-4 h-4" /> },
-            ].map((tab) => {
+            ] as { id: SupplierTab; label: string; icon: React.ReactNode }[]).map((tab) => {
               const active = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
+                  onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                     active
                       ? 'bg-[#101D45] text-white shadow-sm'
@@ -136,7 +211,7 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
           </div>
 
           <button
-            onClick={() => setNewListingModal(true)}
+            onClick={openCreateModal}
             className="hidden sm:flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F45B18] hover:bg-[#DF4810] text-white text-xs font-bold shadow-sm"
           >
             <Plus className="w-4 h-4" />
@@ -202,47 +277,35 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#E8EAF0] text-[#101D45]">
-                    <tr className="hover:bg-slate-50">
-                      <td className="py-3.5 px-5 font-mono font-bold text-[#F45B18]">GHM-882190</td>
-                      <td className="py-3.5 px-5 font-semibold">Annapurna Circuit Trek (2 Pax)</td>
-                      <td className="py-3.5 px-5">Aarav Sharma</td>
-                      <td className="py-3.5 px-5">2026-11-15</td>
-                      <td className="py-3.5 px-5 font-bold">{formatNPR(138850)}</td>
-                      <td className="py-3.5 px-5">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F8EE] text-[#15803D]">
-                          Confirmed
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-5 text-right">
-                        <button 
-                          onClick={() => toast.success('Guide Ram Sherpa assigned to booking GHM-882190.')}
-                          className="px-2.5 py-1 rounded bg-[#101D45] text-white font-bold hover:bg-[#F45B18]"
-                        >
-                          Assign Guide
-                        </button>
-                      </td>
-                    </tr>
-
-                    <tr className="hover:bg-slate-50">
-                      <td className="py-3.5 px-5 font-mono font-bold text-[#F45B18]">GHM-771249</td>
-                      <td className="py-3.5 px-5 font-semibold">Mardi Himal Ridge (4 Pax)</td>
-                      <td className="py-3.5 px-5">David Miller (UK)</td>
-                      <td className="py-3.5 px-5">2026-11-20</td>
-                      <td className="py-3.5 px-5 font-bold">{formatNPR(98000)}</td>
-                      <td className="py-3.5 px-5">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F8EE] text-[#15803D]">
-                          Confirmed
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-5 text-right">
-                        <button 
-                          onClick={() => toast.success('Guide Pasang Sherpa assigned to booking GHM-771249.')}
-                          className="px-2.5 py-1 rounded bg-[#101D45] text-white font-bold hover:bg-[#F45B18]"
-                        >
-                          Assign Guide
-                        </button>
-                      </td>
-                    </tr>
+                    {incomingBookings.map((booking) => (
+                      <tr key={booking.id} className="hover:bg-slate-50">
+                        <td className="py-3.5 px-5 font-mono font-bold text-[#F45B18]">{booking.refCode}</td>
+                        <td className="py-3.5 px-5 font-semibold">{booking.packageTitle}</td>
+                        <td className="py-3.5 px-5">{booking.travelerName}</td>
+                        <td className="py-3.5 px-5">{booking.travelDate}</td>
+                        <td className="py-3.5 px-5 font-bold">{formatNPR(booking.amountNPR)}</td>
+                        <td className="py-3.5 px-5">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F8EE] text-[#15803D]">
+                            {booking.status}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-5 text-right">
+                          {booking.assignedGuide ? (
+                            <span className="px-2.5 py-1 rounded bg-[#EEF4FE] text-[#1769F5] font-bold inline-block whitespace-nowrap">
+                              Guide: {booking.assignedGuide}
+                            </span>
+                          ) : (
+                            <button 
+                              type="button"
+                              onClick={() => handleAssignGuide(booking.id)}
+                              className="px-2.5 py-1 rounded bg-[#101D45] text-white font-bold hover:bg-[#F45B18]"
+                            >
+                              Assign Guide
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -260,7 +323,7 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
                 <p className="text-xs text-[#8F9BB3]">Manage your active tour packages, seat allocations, and pricing.</p>
               </div>
               <button
-                onClick={() => setNewListingModal(true)}
+                onClick={openCreateModal}
                 className="px-4 py-2 rounded-xl bg-[#F45B18] text-white font-bold text-xs flex items-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
@@ -298,7 +361,8 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
                       </td>
                       <td className="py-3.5 px-5 text-right space-x-2">
                         <button
-                          onClick={() => toast.success(`Updated status for ${l.title}`)}
+                          type="button"
+                          onClick={() => openEditModal(l)}
                           className="px-2.5 py-1 rounded border border-[#E8EAF0] text-xs font-semibold hover:bg-[#F1F4F9]"
                         >
                           Edit
@@ -408,20 +472,27 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
 
       </div>
 
-      {/* New Listing Modal */}
-      {newListingModal && (
+      {/* Create / Edit Listing Modal */}
+      {listingModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
             <button
-              onClick={() => setNewListingModal(false)}
+              type="button"
+              onClick={() => {
+                setListingModalOpen(false);
+                setEditingListingId(null);
+              }}
+              aria-label="Close listing modal"
               className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-800"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-black text-[#101D45]">Publish New Experience</h3>
+            <h3 className="text-lg font-black text-[#101D45]">
+              {editingListingId ? 'Edit Marketplace Listing' : 'Publish New Experience'}
+            </h3>
 
-            <form onSubmit={handleCreateListing} className="space-y-3">
+            <form onSubmit={handleSaveListing} className="space-y-3">
               <div>
                 <label className="block text-xs font-bold text-[#101D45] mb-1">Listing Title</label>
                 <input
@@ -460,31 +531,49 @@ export const SupplierPortalPage: React.FC<SupplierPortalPageProps> = ({ onNaviga
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-[#101D45] mb-1">Himalayan Region</label>
-                <select
-                  value={newDestination}
-                  onChange={(e) => setNewDestination(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#E8EAF0] text-xs font-semibold text-[#101D45]"
-                >
-                  <option value="Pokhara">Pokhara</option>
-                  <option value="Annapurna">Annapurna</option>
-                  <option value="Everest">Everest / Khumbu</option>
-                  <option value="Langtang">Langtang</option>
-                  <option value="Mustang">Mustang</option>
-                </select>
-              </div>
+              {editingListingId ? (
+                <div>
+                  <label className="block text-xs font-bold text-[#101D45] mb-1">Listing Status</label>
+                  <select
+                    value={newStatus}
+                    onChange={(e) => setNewStatus(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8EAF0] text-xs font-semibold text-[#101D45]"
+                  >
+                    <option value="Active">Active</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Paused">Paused</option>
+                  </select>
+                </div>
+              ) : (
+                <div>
+                  <label className="block text-xs font-bold text-[#101D45] mb-1">Himalayan Region</label>
+                  <select
+                    value={newDestination}
+                    onChange={(e) => setNewDestination(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl border border-[#E8EAF0] text-xs font-semibold text-[#101D45]"
+                  >
+                    <option value="Pokhara">Pokhara</option>
+                    <option value="Annapurna">Annapurna</option>
+                    <option value="Everest">Everest / Khumbu</option>
+                    <option value="Langtang">Langtang</option>
+                    <option value="Mustang">Mustang</option>
+                  </select>
+                </div>
+              )}
 
               <div className="pt-2 flex gap-2">
                 <button
                   type="submit"
                   className="flex-1 py-3 rounded-xl bg-[#F45B18] text-white font-bold text-xs"
                 >
-                  Publish Listing
+                  {editingListingId ? 'Save Changes' : 'Publish Listing'}
                 </button>
                 <button
                   type="button"
-                  onClick={() => setNewListingModal(false)}
+                  onClick={() => {
+                    setListingModalOpen(false);
+                    setEditingListingId(null);
+                  }}
                   className="px-4 py-3 rounded-xl border border-[#E8EAF0] text-xs font-bold text-[#57647E]"
                 >
                   Cancel
